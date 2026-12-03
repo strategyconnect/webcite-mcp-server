@@ -244,7 +244,7 @@ Credits: 1`,
       properties: {
         file_path: {
           type: 'string',
-          description: 'Absolute path to a local file to upload (PDF, image, spreadsheet, docx, pptx, html or txt).',
+          description: 'Path to a local file to upload (PDF, image, spreadsheet, docx, pptx, html or txt). It must be inside WEBCITE_UPLOAD_ROOT (default: the server working directory) and at most 100 MB.',
         },
       },
       required: ['file_path'],

@@ -31,6 +31,8 @@ test('every call to the Webcite API is labelled as coming through MCP', async ()
   const api = await recordingApi();
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'surface-')), 'note.txt');
   fs.writeFileSync(file, 'Revenue was 12.');
+  const previousRoot = process.env.WEBCITE_UPLOAD_ROOT;
+  process.env.WEBCITE_UPLOAD_ROOT = path.dirname(file);
   try {
     const client = new WebCiteApiClient('webcite_test_key', api.url);
     await client.request('/api/v1/verify', { method: 'POST', body: '{}' });
@@ -44,6 +46,7 @@ test('every call to the Webcite API is labelled as coming through MCP', async ()
     }
     assert.equal(api.seen[1].headers['idempotency-key'], 'k-1');
   } finally {
+    if (previousRoot === undefined) delete process.env.WEBCITE_UPLOAD_ROOT; else process.env.WEBCITE_UPLOAD_ROOT = previousRoot;
     await api.close();
     fs.rmSync(path.dirname(file), { recursive: true, force: true });
   }
