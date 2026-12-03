@@ -819,7 +819,8 @@ The numeric engine's measured accuracy against its gold-set corpus: conflict det
 | Variable | Description | Default |
 |----------|-------------|---------|
 | `WEBCITE_API_KEY` | Your Webcite API key (required) | - |
-| `WEBCITE_API_URL` | API base URL | `https://api.webcite.co` |
+| `WEBCITE_API_URL` | API base URL. Must be `https://`; plain `http://` is accepted only for localhost | `https://api.webcite.co` |
+| `WEBCITE_UPLOAD_ROOT` | Folder the local `upload_file` tool may read from. Paths outside it, including symlinks that resolve outside it, are refused; files over 100 MB are refused | The server's working directory |
 | `WEBCITE_API_TIMEOUT_MS` | Headers and body timeout for each API request, in milliseconds (positive integer; invalid values fall back to the default with a warning) | `900000` (15 minutes) |
 
 For new agent conversations using MongoDB checkpoints, configure your local SDK or self-hosted MCP server with the durable API base:

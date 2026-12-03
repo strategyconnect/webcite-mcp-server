@@ -3,7 +3,6 @@
  */
 
 import { creditUsage, withCreditHeaders } from './credit-usage.js';
-import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import type {
   AccuracyReport,
@@ -135,7 +134,8 @@ import type {
   WorkflowExecutionResponse,
 } from './types.js';
 import { ApiClientError } from './errors.js';
-import { apiDispatcher } from './api-dispatcher.js';
+import { apiDispatcher, apiFetch, assertSecureApiBaseUrl } from './api-dispatcher.js';
+import { readUploadFile } from './upload-root.js';
 
 export * from './types.js';
 export { ApiClientError, ToolFailure } from './errors.js';
@@ -154,7 +154,7 @@ export class WebCiteApiClient {
 
   constructor(apiKey: string, baseUrl: string = 'https://api.webcite.co') {
     this.apiKey = apiKey;
-    this.baseUrl = baseUrl.replace(/\/$/, '');
+    this.baseUrl = assertSecureApiBaseUrl(baseUrl).replace(/\/$/, '');
   }
 
   private async request<T>(
@@ -173,7 +173,7 @@ export class WebCiteApiClient {
       headers['Idempotency-Key'] = extras.idempotencyKey;
     }
 
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       ...options,
       headers,
       dispatcher: apiDispatcher(),
@@ -289,7 +289,7 @@ export class WebCiteApiClient {
 
   private async *streamRequest(endpoint: string, body: string, signal?: AbortSignal): AsyncGenerator<SSEEvent> {
     const url = `${this.baseUrl}${endpoint}`;
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -526,7 +526,7 @@ export class WebCiteApiClient {
   }
 
   async uploadFile(filePath: string): Promise<UploadResponse> {
-    const fileBuffer = await fs.readFile(filePath);
+    const fileBuffer = await readUploadFile(filePath);
     return this.uploadBytes(fileBuffer, path.basename(filePath));
   }
 
@@ -536,7 +536,7 @@ export class WebCiteApiClient {
     if (assetId) formData.append('assetId', assetId);
 
     const url = `${this.baseUrl}${endpoint}`;
-    const response = await fetch(url, {
+    const response = await apiFetch(url, {
       method: 'POST',
       headers: {
         'x-api-key': this.apiKey,

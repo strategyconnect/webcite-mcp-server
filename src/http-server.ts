@@ -10,6 +10,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from 'node:ht
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { LATEST_PROTOCOL_VERSION } from '@modelcontextprotocol/sdk/types.js';
 import { WebCiteApiClient } from './api-client.js';
+import { assertSecureApiBaseUrl } from './api-dispatcher.js';
 import { clientIp, createFailedAuthLimit, type FailedAuthLimitOptions } from './auth-limit.js';
 import { createCredentialCheck } from './credential-check.js';
 import { createMcpServer, runSmoke } from './index.js';
@@ -83,7 +84,7 @@ export function createRemoteMcpApp(options?: {
 }): {
   handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>;
 } {
-  const apiBaseUrl = options?.apiBaseUrl || process.env.WEBCITE_API_URL || DEFAULT_API_URL;
+  const apiBaseUrl = assertSecureApiBaseUrl(options?.apiBaseUrl || process.env.WEBCITE_API_URL || DEFAULT_API_URL);
   const profile = options?.profile ?? resolveProfile(process.env.WEBCITE_MCP_PROFILE ?? 'public');
   const resourceMetadata = `${new URL(apiBaseUrl).origin}/.well-known/oauth-protected-resource/mcp`;
   const challenge = `resource_metadata="${resourceMetadata}", scope="${OAUTH_SCOPE}"`;

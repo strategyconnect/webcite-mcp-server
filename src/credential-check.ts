@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { apiFetch } from './api-dispatcher.js';
 
 /** Access tokens from Webcite's OAuth server; plain API keys never take this path. */
 const OAUTH_TOKEN_PREFIX = 'webcite_oat_';
@@ -52,7 +53,7 @@ export function createCredentialCheck(apiBaseUrl: string, options?: { deadlineMs
 
   const call = async (path: string, init: RequestInit): Promise<Response | string> => {
     try {
-      return await fetch(`${base}${path}`, {
+      return await apiFetch(`${base}${path}`, {
         ...init, headers: { ...(init.headers as Record<string, string>), ...SURFACE_HEADER }, signal: AbortSignal.timeout(CHECK_TIMEOUT_MS),
       });
     } catch (error) {
