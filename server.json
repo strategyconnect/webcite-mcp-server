@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "co.webcite/webcite",
+  "title": "Webcite",
+  "description": "Read documents to Markdown with page and cell positions, check claims and numbers, cite the source.",
+  "version": "1.9.70",
+  "websiteUrl": "https://webcite.co/api-docs/mcp",
+  "repository": {
+    "url": "https://github.com/strategyconnect/webcite-mcp-server",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "webcite-mcp-server",
+      "version": "1.9.70",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "WEBCITE_API_KEY",
+          "description": "Webcite API key from https://webcite.co/api-keys",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "WEBCITE_MCP_PROFILE",
+          "description": "Tool profile: public (default), core, docs, research or full",
+          "isRequired": false,
+          "default": "public"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.webcite.co/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional: Bearer followed by your Webcite API key. Clients that support OAuth can sign in instead.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
