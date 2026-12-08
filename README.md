@@ -26,7 +26,18 @@ claude mcp add --transport http webcite https://api.webcite.co/mcp
 
 For the 16-tool `core` profile, quote the URL: `claude mcp add --transport http webcite 'https://api.webcite.co/mcp?profile=core'`. The local server takes `-e WEBCITE_MCP_PROFILE=core`.
 
-Run `/mcp` to sign in, then ask the agent to call `webcite_guide`, which costs no credits. Other clients are under [Install](#install).
+With the key in `WEBCITE_API_KEY` and no browser, run one of these. The Claude Code commands write a `webcite` entry to `.mcp.json` in the project folder and select the 16-tool `core` profile. Every command stores the variable's name, not the key:
+
+```bash
+# Claude Code, hosted server
+claude mcp add --scope project --transport http webcite 'https://api.webcite.co/mcp?profile=core' --header 'Authorization: Bearer ${WEBCITE_API_KEY}'
+# Claude Code, local server for files on disk
+claude mcp add --scope project webcite -e 'WEBCITE_API_KEY=${WEBCITE_API_KEY}' -e WEBCITE_MCP_PROFILE=core -- npx -y webcite-mcp-server
+# Codex, hosted server (writes ~/.codex/config.toml)
+codex mcp add webcite --url https://api.webcite.co/mcp --bearer-token-env-var WEBCITE_API_KEY
+```
+
+With OAuth, run `/mcp` to sign in, then ask the agent to call `webcite_guide`, which costs no credits. Other clients are under [Install](#install).
 
 - Docs: [webcite.co/api-docs/mcp](https://webcite.co/api-docs/mcp)
 - Pricing: the Free plan is $0 with 100 credits, renewing every 30 days while credits remain. Builder is $20 per month with 500 credits per month and $0.04 per additional credit. See [webcite.co/pricing](https://webcite.co/pricing).
@@ -190,18 +201,18 @@ Tool profiles and the full tool reference follow below.
 
 ### Headless or CI, key from the environment
 
-Set `WEBCITE_API_KEY` in the environment of the agent or the CI job. Each form below stores the variable's name, so no key is written to a file.
+Set `WEBCITE_API_KEY` in the environment of the agent or the CI job. Each form below stores the variable's name, so no key is written to a file. The Claude Code commands select the 16-tool `core` profile; leave out `?profile=core` or `-e WEBCITE_MCP_PROFILE=core` for all 34 tools.
 
 Claude Code, hosted server. Run this in the project folder. The single quotes stop your shell from expanding `${WEBCITE_API_KEY}`, so Claude Code reads the variable each time it starts:
 
 ```bash
-claude mcp add --scope project --transport http webcite https://api.webcite.co/mcp --header 'Authorization: Bearer ${WEBCITE_API_KEY}'
+claude mcp add --scope project --transport http webcite 'https://api.webcite.co/mcp?profile=core' --header 'Authorization: Bearer ${WEBCITE_API_KEY}'
 ```
 
 Claude Code, local server for files on disk:
 
 ```bash
-claude mcp add --scope project webcite -e 'WEBCITE_API_KEY=${WEBCITE_API_KEY}' -- npx -y webcite-mcp-server
+claude mcp add --scope project webcite -e 'WEBCITE_API_KEY=${WEBCITE_API_KEY}' -e WEBCITE_MCP_PROFILE=core -- npx -y webcite-mcp-server
 ```
 
 Each command writes a `webcite` entry to `.mcp.json` in that folder. Both were run with Claude Code 2.1.339 on 8 December 2026.
@@ -228,6 +239,8 @@ curl -s https://api.webcite.co/mcp \
 ```
 
 The reply is one server-sent event: a `data:` line that holds the JSON-RPC result, with the answer as text in `result.content` and the full response in `result.structuredContent`. The call uses 4 credits, the price of `verify_claim`.
+
+To check the local server, run `WEBCITE_MCP_PROFILE=core npx -y webcite-mcp-server --smoke`. It prints the profile, the tool count (16 for `core`), the package version and whether `WEBCITE_API_KEY` is set, then exits without calling the API (run on 8 December 2026 with version 1.9.70).
 
 A server added during a session loads on the client's next start.
 
