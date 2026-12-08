@@ -4,7 +4,36 @@
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-co.webcite%2Fwebcite-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=co.webcite/webcite)
 [![strategyconnect/webcite-mcp-server MCP server](https://glama.ai/mcp/servers/strategyconnect/webcite-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/strategyconnect/webcite-mcp-server)
 
-Webcite ([webcite.co](https://webcite.co)) is an evidence suite for AI apps and agents. It parses documents, verifies claims against sources and binds each citation to the passage it quotes. This package is its MCP server; the same jobs are available through the public REST API.
+Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim against sources, and cites the exact evidence. It turns PDFs, scans, spreadsheets and office files into Markdown with page and cell positions, binds each citation to the quoted passage, and checks figures and numbers. This package is its MCP server, with 34 tools in the default profile. The same jobs are available through the public REST API.
+
+**Hosted:** add `https://api.webcite.co/mcp` to an MCP client and sign in with OAuth. This works in ChatGPT and Claude. Clients without OAuth send an API key as `Authorization: Bearer <key>`.
+
+**Local (stdio):**
+
+```bash
+WEBCITE_API_KEY=webcite_your_api_key_here npx -y webcite-mcp-server
+```
+
+## First call
+
+In Claude Code, add the hosted server and sign in:
+
+```bash
+claude mcp add --transport http webcite https://api.webcite.co/mcp
+```
+
+Run `/mcp` to sign in, then ask the agent to call `webcite_guide`, which costs no credits. Other clients are under [Install](#install).
+
+- Docs: [webcite.co/api-docs/mcp](https://webcite.co/api-docs/mcp)
+- Pricing: the Free plan is $0 with 100 credits, renewing every 30 days while credits remain. Builder is $20 per month with 500 credits per month and $0.04 per additional credit. See [webcite.co/pricing](https://webcite.co/pricing).
+- Benchmark: in its own full run, Webcite scored 91.74 overall on [ParseBench 2](https://webcite.co/benchmarks), the public document parsing benchmark.
+- Enterprise implementations run in private clouds and on premises; write to support@webcite.co.
+
+## Who makes Webcite
+
+Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer. Webcite (webcite.co) is not affiliated with WebCite, the web archiving service at webcitation.org.
+
+## What the tools do
 
 | Job | Tools |
 | --- | --- |
@@ -16,20 +45,6 @@ Webcite ([webcite.co](https://webcite.co)) is an evidence suite for AI apps and 
 | Extract figures and find conflicts between them | `extract_figures`, `analyze_document`, `analyze_conflicts` |
 
 `webcite_guide` lists each workflow with its inputs and cost, and costs no credits.
-
-**Hosted:** add `https://api.webcite.co/mcp` to an MCP client and sign in with OAuth. This works in ChatGPT and Claude. Clients without OAuth send an API key as `Authorization: Bearer <key>`.
-
-**Local (stdio):**
-
-```bash
-WEBCITE_API_KEY=webcite_your_api_key_here npx -y webcite-mcp-server
-```
-
-- Docs: [webcite.co/api-docs/mcp](https://webcite.co/api-docs/mcp)
-- Benchmark: Webcite's document parsing ranked first on ParseBench 2 at 91.74 overall (ranking pending approval by LlamaIndex). See the [benchmark results](https://webcite.co/benchmarks).
-- The free plan includes 100 credits a month. Enterprise implementations run in private clouds and on premises; write to support@webcite.co.
-
-Webcite is not affiliated with WebCite, the web archiving service at webcitation.org.
 
 ## Install
 
@@ -171,6 +186,14 @@ For an official-source requirement, supply `filters` on `verify_claim` or `verif
 Upload original image, PDF or PowerPoint bytes and wait for parsing before review. Inspect input coverage, unreadable regions, claim limits and per-claim source/page locators. A successful upload, a completed review, or many citations does not certify that every figure was read or verified. Citation links are not a guarantee of pixel-level highlighting on an uploaded slide. An extraction failure stays a failure; a bounded search with no evidence does not prove the data is unavailable. Open the original publisher passage before treating a stance badge as proof.
 
 Preserve saved review, citation, job and operation IDs on a timeout or uncertain outcome. Read retained progress before retrying and reuse an explicit idempotency key only with the same request. Package publication does not deploy the hosted API, frontend or MCP binary. Check their actual serving identities before asserting that reported cases are fixed in production.
+
+## 1.9.70 release notes
+
+Tool names, order and count are unchanged; the default `public` profile serves the same 34 tools in the same order. One argument description changed: `file_path` of `upload_file` names the upload root and the 100 MB limit.
+
+- The npm description and keywords describe Webcite in the same words as [webcite.co](https://webcite.co). The README opens with what Webcite is, how to connect, a first call, current plan prices and who makes Webcite, and the ParseBench 2 sentence matches the site.
+- This is the first npm release with the security fixes of 3 December 2026. The local `upload_file` tool reads `file_path` only under `WEBCITE_UPLOAD_ROOT` (the server's working directory by default), after resolving symlinks, and refuses files over 100 MB before reading them. `WEBCITE_API_URL` must use `https://`; plain `http://` is accepted only for localhost. API calls follow redirects themselves: the API key is dropped and a request body is not re-sent when a redirect leaves the API origin.
+- `webcite_guide` describes citations found through a site search endpoint.
 
 ## 1.9.69 release notes
 
