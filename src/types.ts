@@ -80,6 +80,10 @@ export interface Citation {
     is_fact_check_site: boolean;
   };
   publication_year?: number | null;
+  /** The passage the stance was judged on, as the page prints it, when the API returned one. */
+  passage?: { text: string; sha256?: string } | null;
+  /** Link that opens the page at the passage. Absent when the API returned none. */
+  deep_link?: string | null;
 }
 
 export interface Verdict {

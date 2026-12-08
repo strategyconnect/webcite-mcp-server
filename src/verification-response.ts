@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { ToolFailure } from './errors.js';
 import type { BatchResultItem, Citation, CitationRecord, VerifyClaimResponse } from './types.js';
 
@@ -71,6 +72,19 @@ export function validateVerification(value: unknown): VerifyClaimResponse {
   }
   if (value.verdict != null) verdict(value.verdict);
   return value as unknown as VerifyClaimResponse;
+}
+
+/**
+ * The API returns each source twice: inside its claim group and in a flat top-level list. The
+ * tool result keeps the grouped copy. The flat list is left out only when every entry in it is
+ * identical to a grouped citation, so no citation or field is lost.
+ */
+export function withoutRepeatedCitations<T extends { claim_groups?: unknown; citations?: unknown }>(result: T): T {
+  if (!Array.isArray(result.claim_groups) || !Array.isArray(result.citations) || !result.citations.length) return result;
+  const grouped = result.claim_groups.flatMap((group) => (object(group) && Array.isArray(group.citations) ? group.citations : []));
+  if (!result.citations.every((flat) => grouped.some((item) => isDeepStrictEqual(item, flat)))) return result;
+  const { citations: _repeated, ...rest } = result;
+  return rest as T;
 }
 
 export function validateBatch(value: unknown): BatchResultItem[] {

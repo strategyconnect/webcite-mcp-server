@@ -30,7 +30,7 @@ const CREDIT_USAGE = obj('Credit receipt for this HTTP request only, when the AP
 export const TOOL_ERROR_OUTPUT: Schema = obj('Error result (isError true). Nothing in it is a success value.', {
   code: { type: 'string', enum: ['invalid_argument', 'invalid_api_output', 'api_error', 'not_found', 'integrity_error',
     'unauthorized', 'credit_exhausted', 'partial_result'],
-  description: 'invalid_argument: the server refused the input before calling the API. not_found (HTTP 404): the ID does not exist for this API key or is not owned, or the IDs do not belong together (for example a source unit outside that representation). unauthorized (HTTP 401 or 403): missing or invalid key, or access to that source or asset denied. credit_exhausted: stop chargeable calls. partial_result: only some stream events completed. invalid_api_output or integrity_error: the API response failed a check; do not repeat a paid call. api_error: any other refusal, including HTTP 400, 409 and 413 (for example a span that is not a saved gap); message gives the reason.' },
+  description: 'invalid_argument: input refused before any API call. not_found (404): ID unknown or not owned, or IDs that do not belong together. unauthorized (401, 403): key missing or invalid, or access denied. credit_exhausted: stop chargeable calls. partial_result: only some stream events completed. invalid_api_output, integrity_error: the API response failed a check; do not repeat a paid call. api_error: any other refusal (400, 409, 413); message gives the reason.' },
   message: str('Human-readable reason.'),
   details: { type: 'object', description: 'Optional context such as request_id, HTTP status, partial events or the job ID.' },
   credit_usage: { type: 'object', description: 'Credit receipt, when the failed request was metered.' },
@@ -48,6 +48,8 @@ const CITATION = obj('A web source.', {
   credibility_score: { type: ['number', 'null'] },
   stance_confidence: { type: ['number', 'null'] },
   evidence: { type: ['object', 'null'], description: 'Evidence receipt for the snippet.' },
+  passage: doc('Passage the stance was judged on, { text, sha256 }, when returned.'),
+  deep_link: doc('Link to the passage on its page, when returned.'),
 }, ['url']);
 
 const VERDICT = { type: ['object', 'null'], description: 'Overall verdict; null or absent when no verdict was produced.', properties: {
@@ -63,7 +65,7 @@ const VERIFICATION_PROPERTIES: Record<string, Schema> = {
   claim_groups: arr('One group per checked (sub)claim, each with its citations and optional verdict.', obj('Claim group.', {
     claim: str('The (sub)claim text.'), citations: arr('Sources for this claim.', CITATION), verdict: VERDICT,
   }, ['claim', 'citations'])),
-  citations: arr('Sources across the whole claim.', CITATION),
+  citations: arr('Sources across the whole claim. The verify tools omit it when claim_groups holds them all.', CITATION),
   verdict: VERDICT,
   thread_id: doc('Thread the verification was saved under; pass to list_citations to filter.'),
   citation_id: doc('Saved verification ID; get_citation reads it later at its stated cost.'),

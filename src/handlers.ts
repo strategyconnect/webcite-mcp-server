@@ -1,6 +1,6 @@
 import { creditUsage, creditUsageText, reviewUsageText } from './credit-usage.js';
 import { citationReaderCoverage, formatPublisherReaderCoverage } from './publisher-reader-coverage.js';
-import { storedVerification, validateBatch, validateVerification } from './verification-response.js';
+import { storedVerification, validateBatch, validateVerification, withoutRepeatedCitations } from './verification-response.js';
 import { validateAnalysisRevision, validateSavedRevision } from './analysis-revision.js';
 /**
  * Tool handlers — one per entry in ALL_TOOLS.
@@ -2041,14 +2041,14 @@ export const handlers: Record<string, ToolHandler> = {
   verify_claim: async (args, client) => {
     const options = { ...verifyOptions(args), ...(args?.idempotency_key !== undefined ? {idempotency_key: requireString(args, 'idempotency_key')} : {}) };
     const result = validateVerification(await wrapApi(client.verifyClaim(options)));
-    return ok(formatVerifyResult(options.claim, result), { ...result });
+    return ok(formatVerifyResult(options.claim, result), { ...withoutRepeatedCitations(result) });
   },
 
   verify_claim_stream: async (args, client, signal) => {
     const options = verifyOptions(args);
     try {
       const { result, events } = await collectStreamEvents(client.verifyClaimStream(options, signal));
-      return ok(formatVerifyResult(options.claim, result), { ...result, stream_events: events });
+      return ok(formatVerifyResult(options.claim, result), { ...withoutRepeatedCitations(result), stream_events: events });
     } catch (error) {
       if (error instanceof ApiClientError) throw error.toToolFailure();
       throw error;
