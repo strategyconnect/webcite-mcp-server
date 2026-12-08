@@ -131,13 +131,23 @@ export function formatSourcePreview(p: SourcePreviewResponse): string {
   return parts.join('\n');
 }
 
+/** The passage link the API returned for a citation; undefined when it returned none. */
+function passageLink(citation: Citation): string | undefined {
+  const link: unknown = citation.deep_link;
+  return typeof link === 'string' && /^https?:\/\/\S+$/.test(link) ? link : undefined;
+}
+
 /**
- * Format a citation for display
+ * Format a citation for display. With passageAndLink (verification results) the text gives the
+ * whole passage and the link to print, and leaves the evidence receipt to structuredContent.
  */
-export function formatCitation(citation: Citation, index: number): string {
+export function formatCitation(citation: Citation, index: number, passageAndLink = false): string {
   const parts: string[] = [];
   parts.push(`${index + 1}. **${citation.title || 'Untitled'}**`);
-  parts.push(`   URL: ${citation.url}`);
+  const link = passageAndLink ? passageLink(citation) : undefined;
+  if (!passageAndLink) parts.push(`   URL: ${citation.url}`);
+  else if (link) parts.push(`   Link: ${link}`, `   Page URL: ${citation.url}`);
+  else parts.push(`   Link: ${citation.url}`);
   parts.push(`   ${formatPublisherReaderCoverage(citationReaderCoverage([citation], index))}`);
 
   if (citation.stance) {
@@ -155,19 +165,28 @@ export function formatCitation(citation: Citation, index: number): string {
 
   parts.push(`   Credibility: ${citation.credibility_score == null ? 'unknown' : `${citation.credibility_score}/100`} (basis: ${citation.credibility_basis ?? 'unknown'})`);
   if (citation.id) parts.push(`   Source ID: ${citation.id}`);
-  if (citation.evidence) {
+  if (citation.evidence && passageAndLink) {
+    const match = citation.evidence.quoteMatch;
+    parts.push(`   Evidence: ${citation.evidence.state}${typeof match === 'string' ? ` (quote match: ${match})` : ''}; the receipt is in structuredContent`);
+  } else if (citation.evidence) {
     parts.push(`   Evidence: ${citation.evidence.state}; receipt ${JSON.stringify(citation.evidence)}`);
   } else {
     parts.push('   Evidence receipt: unavailable (legacy or undisclosed)');
   }
 
-  if (citation.snippet) {
+  const passage = passageAndLink ? citation.passage?.text : undefined;
+  if (typeof passage === 'string' && passage.trim()) {
+    parts.push(`   Passage: ${passage}`);
+  } else if (citation.snippet && passageAndLink) {
+    parts.push(`   Snippet (${citation.snippet_source ?? 'origin unknown'}): ${citation.snippet}`);
+  } else if (citation.snippet) {
     const truncatedSnippet =
       citation.snippet.length > 200 ? citation.snippet.substring(0, 200) + '...' : citation.snippet;
     parts.push(`   Snippet (${citation.snippet_source ?? 'origin unknown'}): ${truncatedSnippet}`);
   }
 
-  if (citation.stance_explanation) {
+  // An analysis that only repeats words of the passage shown above adds nothing.
+  if (citation.stance_explanation && !(typeof passage === 'string' && passage.includes(citation.stance_explanation))) {
     parts.push(`   Analysis: ${citation.stance_explanation}`);
   }
 
@@ -243,7 +262,7 @@ export function formatClaimGroup(group: ClaimGroup): string {
   if (group.citations && group.citations.length > 0) {
     parts.push('\n**Sources:**');
     group.citations.slice(0, 5).forEach((citation, i) => {
-      parts.push(formatCitation(citation, i));
+      parts.push(formatCitation(citation, i, true));
     });
     if (group.citations.length > 5) {
       parts.push(`\n... and ${group.citations.length - 5} more sources`);
@@ -291,14 +310,13 @@ export function formatVerifyResult(claim: string, result: VerifyClaimResponse): 
     if (result.claim_groups.length === 1) {
       // Single claim - show directly
       const group = result.claim_groups[0];
-      if (group.verdict) {
-        parts.push(formatVerdict(group.verdict));
-        parts.push('');
-      }
+      const groupVerdict = group.verdict ? formatVerdict(group.verdict) : '';
+      if (groupVerdict && !(result.verdict && formatVerdict(result.verdict) === groupVerdict)) parts.push(groupVerdict);
+      if (groupVerdict) parts.push('');
       if (group.citations && group.citations.length > 0) {
         parts.push('## Sources\n');
         group.citations.forEach((citation, i) => {
-          parts.push(formatCitation(citation, i));
+          parts.push(formatCitation(citation, i, true));
           parts.push('');
         });
       }
@@ -314,7 +332,7 @@ export function formatVerifyResult(claim: string, result: VerifyClaimResponse): 
     // Legacy format - direct citations
     parts.push('## Sources\n');
     result.citations.forEach((citation, i) => {
-      parts.push(formatCitation(citation, i));
+      parts.push(formatCitation(citation, i, true));
       parts.push('');
     });
   } else {

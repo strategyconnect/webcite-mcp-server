@@ -66,6 +66,13 @@ claude mcp add --transport http webcite https://api.webcite.co/mcp
 
 Then run `/mcp` in Claude Code, or `claude mcp login webcite` in your shell, to sign in. For the 16-tool `core` profile, use `claude mcp add --transport http webcite 'https://api.webcite.co/mcp?profile=core'`.
 
+Or install it by name as a plugin, which adds the hosted server and the Webcite skills ([docs](https://code.claude.com/docs/en/plugin-marketplaces)):
+
+```bash
+claude plugin marketplace add strategyconnect/webcite-mcp-server
+claude plugin install webcite@webcite
+```
+
 **Claude (web and desktop)** ([help](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)): Customize, Connectors, **+ Add**, **Add custom connector**. Paste `https://api.webcite.co/mcp` and sign in when Claude asks. On Team and Enterprise plans an Owner adds it under Organization settings, Connectors, **Add**, **Custom**, **Web**. No Node, key or config file is needed. [webcite.co/connect](https://webcite.co/connect) walks through the same steps.
 
 **ChatGPT** ([docs](https://developers.openai.com/apps-sdk/deploy/connect-chatgpt)): open [ChatGPT Plugins](https://chatgpt.com/plugins), select the plus button, then **Add custom MCP server**. Enter `https://api.webcite.co/mcp` as the URL (Webcite signs in with OAuth), configure authentication, select **I understand and want to continue**, then **Create as a plugin**, and sign in with your Webcite account. Account and workspace policies decide whether custom MCP servers are available.
@@ -236,6 +243,16 @@ Upload original image, PDF or PowerPoint bytes and wait for parsing before revie
 
 Preserve saved review, citation, job and operation IDs on a timeout or uncertain outcome. Read retained progress before retrying and reuse an explicit idempotency key only with the same request. Package publication does not deploy the hosted API, frontend or MCP binary. Check their actual serving identities before asserting that reported cases are fixed in production.
 
+## Unreleased
+
+Tool names, input schemas, order and count are unchanged. The output of `verify_claim` and `verify_claim_stream` changes as follows.
+
+- Passage and link in one call. The text for each source gives its stance, title, the whole passage (`passage.text` when the API returns one, otherwise the whole snippet) and a `Link` line: the citation's `deep_link` when the API returned one, with the page address on a `Page URL` line, otherwise the page URL. The server never builds a passage link itself, so an API release without `deep_link` gives the page URL as before. The citation output schema describes `passage` and `deep_link`.
+- Each source is returned once. `structuredContent` keeps `claim_groups[].citations` and leaves out the top-level `citations` list when every entry in it is identical to a grouped citation. **Breaking for a client that reads `structuredContent.citations` from these two tools:** read `claim_groups[].citations` instead. A response with no claim groups, or with a top-level source that no group holds, keeps `citations` unchanged. `search_sources`, `get_citation` and `verify_batch` are unchanged.
+- Shorter text. The text no longer prints each source's evidence receipt as JSON (it gives the evidence state and quote match, and the receipt stays in `structuredContent`), prints the verdict once when the claim's verdict equals the overall one, and leaves out an analysis line that only repeats words of the passage. For the saved one-claim, ten-source response from the 8 December 2026 agent test, the whole tool result falls from 83,058 to 44,413 bytes as compact JSON (text 18,530 to 7,677; `structuredContent` 63,472 to 36,525).
+- `tools/list` for the default `public` profile falls from 152,094 to 146,750 bytes, and for `core` from 81,190 to 79,113: the error-code description repeated in every tool's output schema is shorter and names the same eight codes.
+- `.claude-plugin/marketplace.json` at the repository root lists the `webcite` plugin in `agent-pack/plugins/webcite`, so Claude Code can install it by name from this repository.
+
 ## 1.9.70 release notes
 
 Tool names, order and count are unchanged; the default `public` profile serves the same 34 tools in the same order. One argument description changed: `file_path` of `upload_file` names the upload root and the 100 MB limit.
@@ -400,7 +417,7 @@ Saved verifications show their stored conclusion when available. Older records e
 
 ### Verification response contract
 
-- `verify_claim` and `verify_claim_stream` return the backend verification object in MCP `structuredContent`, preserving optional fields, source receipts, and actual citation/request/operation/thread IDs. IDs and result URLs are never synthesized. Text summarizes the same validated object.
+- `verify_claim` and `verify_claim_stream` return the backend verification object in MCP `structuredContent`, preserving optional fields, source receipts, and actual citation/request/operation/thread IDs. IDs and result URLs are never synthesized. Each source is returned once: the top-level `citations` list is left out when every entry in it is identical to a citation inside `claim_groups`, and kept otherwise. Text summarizes the same validated object: for each source it gives the stance, title, passage and a link (`deep_link` when the API returned one, otherwise the page URL).
 - `verify_batch` returns `{ results: [...] }` with unchanged item records, bindings, evidence and feedback tokens.
 - `get_citation` returns the unchanged API `{ data: ... }` envelope plus normalized `citations` and, when present, `final_response` from `data.metadata.final_response` (or a verdict-bearing legacy object). Citation storage accepts a bare array or an object with `citations` or `claim_groups`, including JSON-encoded storage. It reads history without rerunning verification. Missing stored conclusions remain unavailable; malformed JSON or shapes return `invalid_api_output`.
 - Source `evidence` is an optional versioned backend receipt. Receipt details remain intact, including unknown fields added by later backend versions. Missing legacy receipts do not imply that the publisher was read. `credibility_score` and verdict `confidence` can be `null`; `credibility_basis` and `confidence_basis` identify the backend's basis. `confidence_available: false` means calibrated confidence is unknown, even when a legacy `aggregation_score` is present. Heuristic scores are not calibrated truth probabilities. Provider-generated snippets remain labeled by `snippet_source`.
