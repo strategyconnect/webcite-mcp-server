@@ -1,8 +1,8 @@
 {
   "name": "webcite-mcp-server",
-  "version": "1.9.69",
+  "version": "1.9.70",
   "mcpName": "co.webcite/webcite",
-  "description": "Webcite MCP server for AI apps and agents: parse PDFs, scans and office files to Markdown with OCR, verify claims against sources with verdicts, bind citations to the passages they quote, search sources, and review whole documents and their figures.",
+  "description": "Webcite reads documents into Markdown with page and cell positions, checks every claim against sources, and cites the exact evidence, with each citation bound to the quoted passage and figures and numbers checked. MCP server.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "bin": {
@@ -46,7 +46,13 @@
     "claim-verification",
     "citations",
     "pdf-extraction",
-    "spreadsheet"
+    "spreadsheet",
+    "pdf-to-markdown",
+    "rag",
+    "source-attribution",
+    "number-checks",
+    "table-extraction",
+    "evidence-layer"
   ],
   "author": "Webcite",
   "license": "MIT",
