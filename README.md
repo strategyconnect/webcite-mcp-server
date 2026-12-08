@@ -4,7 +4,7 @@
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-co.webcite%2Fwebcite-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=co.webcite/webcite)
 [![strategyconnect/webcite-mcp-server MCP server](https://glama.ai/mcp/servers/strategyconnect/webcite-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/strategyconnect/webcite-mcp-server)
 
-Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim against sources, and cites the exact evidence. It turns PDFs, scans, spreadsheets and office files into Markdown with page and cell positions, binds each citation to the quoted passage, and checks figures and numbers. This package is its MCP server, with 34 tools in the default profile. The same jobs are available through the public REST API.
+Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim against sources, and cites the exact evidence. It turns PDFs, scans, spreadsheets and office files into Markdown with page and cell positions, binds each citation to the quoted passage, and checks figures and numbers. This package is its MCP server, with 34 tools in the default profile. The same jobs are available through the public REST API. Webcite (webcite.co) is an API and MCP server, not the WebCite archive at webcitation.org. The API key is read from the `WEBCITE_API_KEY` environment variable.
 
 **Hosted:** add `https://api.webcite.co/mcp` to an MCP client and sign in with OAuth. This works in ChatGPT and Claude. Clients without OAuth send an API key as `Authorization: Bearer <key>`.
 
@@ -14,6 +14,8 @@ Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim a
 WEBCITE_API_KEY=webcite_your_api_key_here npx -y webcite-mcp-server
 ```
 
+The package is `webcite-mcp-server`; `webcite-mcp` is a command it installs, not a package.
+
 ## First call
 
 In Claude Code, add the hosted server and sign in:
@@ -21,6 +23,8 @@ In Claude Code, add the hosted server and sign in:
 ```bash
 claude mcp add --transport http webcite https://api.webcite.co/mcp
 ```
+
+For the 16-tool `core` profile, quote the URL: `claude mcp add --transport http webcite 'https://api.webcite.co/mcp?profile=core'`. The local server takes `-e WEBCITE_MCP_PROFILE=core`.
 
 Run `/mcp` to sign in, then ask the agent to call `webcite_guide`, which costs no credits. Other clients are under [Install](#install).
 
@@ -31,7 +35,7 @@ Run `/mcp` to sign in, then ask the agent to call `webcite_guide`, which costs n
 
 ## Who makes Webcite
 
-Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer. Webcite (webcite.co) is not affiliated with WebCite, the web archiving service at webcitation.org.
+Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer.
 
 ## What the tools do
 
@@ -60,7 +64,7 @@ Each line was checked against that client's own documentation on 25 November 202
 claude mcp add --transport http webcite https://api.webcite.co/mcp
 ```
 
-Then run `/mcp` in Claude Code, or `claude mcp login webcite` in your shell, to sign in.
+Then run `/mcp` in Claude Code, or `claude mcp login webcite` in your shell, to sign in. For the 16-tool `core` profile, use `claude mcp add --transport http webcite 'https://api.webcite.co/mcp?profile=core'`.
 
 **Claude (web and desktop)** ([help](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)): Customize, Connectors, **+ Add**, **Add custom connector**. Paste `https://api.webcite.co/mcp` and sign in when Claude asks. On Team and Enterprise plans an Owner adds it under Organization settings, Connectors, **Add**, **Custom**, **Web**. No Node, key or config file is needed. [webcite.co/connect](https://webcite.co/connect) walks through the same steps.
 
@@ -151,6 +155,8 @@ The local server reads files on your machine by path. Claude Code:
 claude mcp add webcite -e WEBCITE_API_KEY=webcite_your_api_key_here -- npx -y webcite-mcp-server
 ```
 
+For the 16-tool `core` profile, add `-e WEBCITE_MCP_PROFILE=core` before the `--`.
+
 Claude Desktop: add to `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`, Windows: `%APPDATA%\Claude\claude_desktop_config.json`), then restart Claude Desktop:
 
 ```json
@@ -175,6 +181,49 @@ Any MCP client that runs a stdio command works with `npx -y webcite-mcp-server` 
 
 Tool profiles and the full tool reference follow below.
 
+### Headless or CI, key from the environment
+
+Set `WEBCITE_API_KEY` in the environment of the agent or the CI job. Each form below stores the variable's name, so no key is written to a file.
+
+Claude Code, hosted server. Run this in the project folder. The single quotes stop your shell from expanding `${WEBCITE_API_KEY}`, so Claude Code reads the variable each time it starts:
+
+```bash
+claude mcp add --scope project --transport http webcite https://api.webcite.co/mcp --header 'Authorization: Bearer ${WEBCITE_API_KEY}'
+```
+
+Claude Code, local server for files on disk:
+
+```bash
+claude mcp add --scope project webcite -e 'WEBCITE_API_KEY=${WEBCITE_API_KEY}' -- npx -y webcite-mcp-server
+```
+
+Each command writes a `webcite` entry to `.mcp.json` in that folder. Both were run with Claude Code 2.1.339 on 8 December 2026.
+
+Codex. Add this to `~/.codex/config.toml`, or to `.codex/config.toml` in a trusted project:
+
+```toml
+[mcp_servers.webcite]
+url = "https://api.webcite.co/mcp"
+bearer_token_env_var = "WEBCITE_API_KEY"
+```
+
+`codex mcp add webcite --url https://api.webcite.co/mcp --bearer-token-env-var WEBCITE_API_KEY` writes the same entry to `~/.codex/config.toml` (Codex CLI 0.164.0, 8 December 2026).
+
+## Check it works
+
+This call needs no MCP client. It sends one `tools/call` to the hosted server with the key from the environment:
+
+```bash
+curl -s https://api.webcite.co/mcp \
+  -H "Authorization: Bearer $WEBCITE_API_KEY" \
+  -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"verify_claim","arguments":{"claim":"The Eiffel Tower is 330 metres tall."}}}'
+```
+
+The reply is one server-sent event: a `data:` line that holds the JSON-RPC result, with the answer as text in `result.content` and the full response in `result.structuredContent`. The call uses 4 credits, the price of `verify_claim`.
+
+A server added during a session loads on the client's next start.
+
 ## Verification and document acceptance
 
 On servers implementing retained generation navigation, a folder generation can include one navigation-query provider stage within the existing five-credit generation operation. Its route is selected before calling the provider, and a refusal, invalid reply, failure or unknown outcome remains an error without provider switching, automatic retry or silent original-query fallback. Public memo model and token usage keep their existing meaning; separate query-provider measurements are internal. Internal staged continuation is identity-bound and requires complete accounting with no draft dispatch. It does not expose a new public preparation feature. Confirm the serving release before relying on this behavior.
@@ -194,6 +243,7 @@ Tool names, order and count are unchanged; the default `public` profile serves t
 - The npm description and keywords describe Webcite in the same words as [webcite.co](https://webcite.co). The README opens with what Webcite is, how to connect, a first call, current plan prices and who makes Webcite, and the ParseBench 2 sentence matches the site.
 - This is the first npm release with the security fixes of 3 December 2026. The local `upload_file` tool reads `file_path` only under `WEBCITE_UPLOAD_ROOT` (the server's working directory by default), after resolving symlinks, and refuses files over 100 MB before reading them. `WEBCITE_API_URL` must use `https://`; plain `http://` is accepted only for localhost. API calls follow redirects themselves: the API key is dropped and a request body is not re-sent when a redirect leaves the API origin.
 - `webcite_guide` describes citations found through a site search endpoint.
+- README additions from the 8 December 2026 agent docs tests: key-from-environment commands for Claude Code and Codex, a curl call that checks the hosted server, the `core` profile beside the first hosted and local commands, and the package and command names.
 
 ## 1.9.69 release notes
 
