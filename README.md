@@ -256,7 +256,7 @@ Upload original image, PDF or PowerPoint bytes and wait for parsing before revie
 
 Preserve saved review, citation, job and operation IDs on a timeout or uncertain outcome. Read retained progress before retrying and reuse an explicit idempotency key only with the same request. Package publication does not deploy the hosted API, frontend or MCP binary. Check their actual serving identities before asserting that reported cases are fixed in production.
 
-## Unreleased
+## 1.9.71 release notes (2026-12-08)
 
 Tool names, input schemas, order and count are unchanged. The output of `verify_claim` and `verify_claim_stream` changes as follows.
 
