@@ -28,7 +28,7 @@ tenant or permission scope.
 | `extract_document` | `POST /api/v1/extract` | `asset_id` or `asset_url` | Markdown + units (truncated in text) | Missing asset ref | 1 | Asset + page/sheet provenance |
 | `extract_figures` | `POST /api/v1/extract/figures` | `asset_id` or `asset_url` | Tagged figures | Missing asset ref | 2 | Cell/page provenance |
 | `accuracy_report` | `GET /api/v1/accuracy` | (none) | Measured detection/recompute rates | API error | 1 | Gold-set corpus (no caller sources) |
-| `upload_file` | `POST /api/v1/upload` | `file_path` (local) | `file_id` | Missing path / upload error | 1 | Returned `file_id` |
+| `upload_file` | `POST /api/v1/upload` | `file_path` (local) | `file_id` | Missing path / upload error | 0 | Returned `file_id` |
 
 ---
 

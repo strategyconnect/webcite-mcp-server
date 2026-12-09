@@ -238,7 +238,7 @@ Returns a file ID you can pass as asset_id to get_source_preview, extract_docume
 
 Related: upload_url fetches a file from a public HTTPS link instead of a local path; extract_document, extract_figures and classify_document can also read a file directly from asset_url without an upload.
 
-Credits: 1`,
+Credits: 0`,
     inputSchema: {
       type: 'object' as const,
       properties: {
@@ -610,7 +610,7 @@ export const PUBLIC_EXTRA_TOOLS: ToolDefinition[] = [
 
 Related: upload_file takes a local file instead of a link.
 
-Credits: 1 for a stored upload.`,
+Credits: 0`,
     inputSchema: {
       type: 'object' as const,
       properties: {

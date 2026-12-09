@@ -59,23 +59,23 @@
           "lexical_top5": [
             {
               "name": "upload_url",
-              "score": 8.579
+              "score": 8.619
             },
             {
               "name": "upload_file",
-              "score": 7.941
+              "score": 7.94
             },
             {
               "name": "extract_document",
-              "score": 6.318
+              "score": 6.316
             },
             {
               "name": "verify_claim_stream",
-              "score": 6.144
+              "score": 6.142
             },
             {
               "name": "ask_document",
-              "score": 5.526
+              "score": 5.525
             }
           ]
         },
@@ -92,23 +92,23 @@
           "lexical_top5": [
             {
               "name": "extract_document",
-              "score": 9.517
+              "score": 9.514
             },
             {
               "name": "ask_document",
-              "score": 9.226
+              "score": 9.224
             },
             {
               "name": "get_source_preview",
-              "score": 8.639
+              "score": 8.638
             },
             {
               "name": "extract_figures",
-              "score": 8.61
+              "score": 8.608
             },
             {
               "name": "extract_pages",
-              "score": 8.262
+              "score": 8.261
             }
           ]
         },
@@ -125,23 +125,23 @@
           "lexical_top5": [
             {
               "name": "extract_figures",
-              "score": 11.293
+              "score": 11.29
             },
             {
               "name": "classify_document",
-              "score": 8.131
+              "score": 8.13
             },
             {
               "name": "extract_document",
-              "score": 7.178
+              "score": 7.175
             },
             {
               "name": "get_source_preview",
-              "score": 7.154
+              "score": 7.152
             },
             {
               "name": "analyze_document",
-              "score": 5.835
+              "score": 5.833
             }
           ]
         },
@@ -158,23 +158,23 @@
           "lexical_top5": [
             {
               "name": "upload_file",
-              "score": 10.056
+              "score": 10.054
             },
             {
               "name": "analyze_document",
-              "score": 9.04
+              "score": 9.037
             },
             {
               "name": "register_source",
-              "score": 8.753
+              "score": 8.751
             },
             {
               "name": "document_gaps",
-              "score": 7.389
+              "score": 7.388
             },
             {
               "name": "extract_document",
-              "score": 7.175
+              "score": 7.172
             }
           ]
         },
@@ -191,23 +191,23 @@
           "lexical_top5": [
             {
               "name": "extract_pages",
-              "score": 15.489
+              "score": 15.485
             },
             {
               "name": "extract_document",
-              "score": 8.452
+              "score": 8.45
             },
             {
               "name": "get_source_preview",
-              "score": 7.74
+              "score": 7.738
             },
             {
               "name": "classify_document",
-              "score": 7.631
+              "score": 7.63
             },
             {
               "name": "analyze_conflicts",
-              "score": 7.165
+              "score": 7.163
             }
           ]
         },
@@ -224,23 +224,23 @@
           "lexical_top5": [
             {
               "name": "upload_url",
-              "score": 11.088
+              "score": 11.17
             },
             {
               "name": "upload_file",
-              "score": 6.36
+              "score": 6.359
             },
             {
               "name": "extract_document",
-              "score": 5.202
+              "score": 5.2
             },
             {
               "name": "publish_text_representation",
-              "score": 4.717
+              "score": 4.716
             },
             {
               "name": "search_sources",
-              "score": 4.412
+              "score": 4.411
             }
           ]
         },
@@ -257,23 +257,23 @@
           "lexical_top5": [
             {
               "name": "extract_figures",
-              "score": 11.522
+              "score": 11.52
             },
             {
               "name": "review_document",
-              "score": 9.115
+              "score": 9.112
             },
             {
               "name": "classify_document",
-              "score": 7.661
+              "score": 7.66
             },
             {
               "name": "record_review_nonclaim",
-              "score": 6.476
+              "score": 6.474
             },
             {
               "name": "extract_document",
-              "score": 5.828
+              "score": 5.826
             }
           ]
         },
@@ -290,23 +290,23 @@
           "lexical_top5": [
             {
               "name": "extract_pages",
-              "score": 12.124
+              "score": 12.121
             },
             {
               "name": "extract_document",
-              "score": 9.162
+              "score": 9.16
             },
             {
               "name": "classify_document",
-              "score": 7.476
+              "score": 7.475
             },
             {
               "name": "ask_document",
-              "score": 5.812
+              "score": 5.81
             },
             {
               "name": "extract_figures",
-              "score": 5.642
+              "score": 5.641
             }
           ]
         },
@@ -323,23 +323,23 @@
           "lexical_top5": [
             {
               "name": "verify_claim",
-              "score": 8.615
+              "score": 8.613
             },
             {
               "name": "review_document",
-              "score": 8.013
+              "score": 8.01
             },
             {
               "name": "verify_batch",
-              "score": 7.253
+              "score": 7.252
             },
             {
               "name": "extract_document",
-              "score": 6.561
+              "score": 6.559
             },
             {
               "name": "verify_claim_stream",
-              "score": 6.241
+              "score": 6.239
             }
           ]
         },
@@ -356,19 +356,19 @@
           "lexical_top5": [
             {
               "name": "verify_claim_stream",
-              "score": 6.127
+              "score": 6.125
             },
             {
               "name": "review_document",
-              "score": 5.299
+              "score": 5.298
             },
             {
               "name": "verify_claim",
-              "score": 5.101
+              "score": 5.099
             },
             {
               "name": "extract_document",
-              "score": 4.509
+              "score": 4.507
             },
             {
               "name": "verify_batch",
@@ -389,23 +389,23 @@
           "lexical_top5": [
             {
               "name": "verify_claim",
-              "score": 14.469
+              "score": 14.465
             },
             {
               "name": "verify_batch",
-              "score": 7.723
+              "score": 7.721
             },
             {
               "name": "ask_document",
-              "score": 6.504
+              "score": 6.502
             },
             {
               "name": "get_source_preview",
-              "score": 6.021
+              "score": 6.019
             },
             {
               "name": "extract_pages",
-              "score": 5.068
+              "score": 5.067
             }
           ]
         },
@@ -422,23 +422,23 @@
           "lexical_top5": [
             {
               "name": "verify_batch",
-              "score": 7.217
+              "score": 7.215
             },
             {
               "name": "verify_numeric_claim",
-              "score": 6.394
+              "score": 6.393
             },
             {
               "name": "verify_claim",
-              "score": 6.057
+              "score": 6.056
             },
             {
               "name": "upload_url",
-              "score": 4.859
+              "score": 4.903
             },
             {
               "name": "review_document",
-              "score": 4.582
+              "score": 4.581
             }
           ]
         },
@@ -455,23 +455,23 @@
           "lexical_top5": [
             {
               "name": "verify_claim_stream",
-              "score": 33.749
+              "score": 33.74
             },
             {
               "name": "verify_claim",
-              "score": 7.711
+              "score": 7.709
             },
             {
               "name": "get_source_preview",
-              "score": 7.072
+              "score": 7.07
             },
             {
               "name": "analyze_conflicts",
-              "score": 6.615
+              "score": 6.614
             },
             {
               "name": "review_document",
-              "score": 6.187
+              "score": 6.185
             }
           ]
         },
@@ -488,23 +488,23 @@
           "lexical_top5": [
             {
               "name": "verify_claim",
-              "score": 10.34
+              "score": 10.337
             },
             {
               "name": "get_latest_representation",
-              "score": 5.503
+              "score": 5.502
             },
             {
               "name": "ask_document",
-              "score": 5.08
+              "score": 5.079
             },
             {
               "name": "document_gaps",
-              "score": 5.063
+              "score": 5.062
             },
             {
               "name": "record_review_nonclaim",
-              "score": 5.053
+              "score": 5.052
             }
           ]
         },
@@ -521,23 +521,23 @@
           "lexical_top5": [
             {
               "name": "verify_feedback",
-              "score": 8.465
+              "score": 8.464
             },
             {
               "name": "get_source_preview",
-              "score": 7.085
+              "score": 7.082
             },
             {
               "name": "verify_numeric_claim",
-              "score": 5.742
+              "score": 5.741
             },
             {
               "name": "verify_batch",
-              "score": 5.579
+              "score": 5.577
             },
             {
               "name": "register_source",
-              "score": 5.492
+              "score": 5.491
             }
           ]
         },
@@ -554,23 +554,23 @@
           "lexical_top5": [
             {
               "name": "verify_batch",
-              "score": 22.622
+              "score": 22.618
             },
             {
               "name": "get_source_preview",
-              "score": 13.335
+              "score": 13.333
             },
             {
               "name": "verify_claim_stream",
-              "score": 12.587
+              "score": 12.584
             },
             {
               "name": "verify_claim",
-              "score": 8.945
+              "score": 8.942
             },
             {
               "name": "get_latest_representation",
-              "score": 8.776
+              "score": 8.774
             }
           ]
         },
@@ -587,7 +587,7 @@
           "lexical_top5": [
             {
               "name": "verify_batch",
-              "score": 4.194
+              "score": 4.193
             },
             {
               "name": "extract_figures",
@@ -595,15 +595,15 @@
             },
             {
               "name": "get_source_preview",
-              "score": 4.131
+              "score": 4.13
             },
             {
               "name": "document_gaps",
-              "score": 3.883
+              "score": 3.882
             },
             {
               "name": "verify_claim",
-              "score": 3.837
+              "score": 3.836
             }
           ]
         },
@@ -620,11 +620,11 @@
           "lexical_top5": [
             {
               "name": "get_source_preview",
-              "score": 14.32
+              "score": 14.317
             },
             {
               "name": "verify_batch",
-              "score": 6.297
+              "score": 6.295
             },
             {
               "name": "get_citation",
@@ -632,7 +632,7 @@
             },
             {
               "name": "get_review_source_span",
-              "score": 4.628
+              "score": 4.627
             },
             {
               "name": "record_review_nonclaim",
@@ -653,23 +653,23 @@
           "lexical_top5": [
             {
               "name": "verify_batch",
-              "score": 9.268
+              "score": 9.266
             },
             {
               "name": "get_source_preview",
-              "score": 8.958
+              "score": 8.956
             },
             {
               "name": "document_gaps",
-              "score": 8.08
+              "score": 8.079
             },
             {
               "name": "verify_claim",
-              "score": 7.14
+              "score": 7.138
             },
             {
               "name": "review_document",
-              "score": 6.737
+              "score": 6.735
             }
           ]
         },
@@ -686,23 +686,23 @@
           "lexical_top5": [
             {
               "name": "get_source_preview",
-              "score": 10.24
+              "score": 10.238
             },
             {
               "name": "verify_batch",
-              "score": 8.758
+              "score": 8.756
             },
             {
               "name": "extract_pages",
-              "score": 5.035
+              "score": 5.034
             },
             {
               "name": "record_review_nonclaim",
-              "score": 4.402
+              "score": 4.401
             },
             {
               "name": "document_gaps",
-              "score": 4.171
+              "score": 4.17
             }
           ]
         },
@@ -719,7 +719,7 @@
           "lexical_top5": [
             {
               "name": "list_citations",
-              "score": 5.945
+              "score": 5.944
             },
             {
               "name": "analyze_document",
@@ -731,11 +731,11 @@
             },
             {
               "name": "document_gaps",
-              "score": 3.797
+              "score": 3.796
             },
             {
               "name": "review_document",
-              "score": 3.597
+              "score": 3.596
             }
           ]
         },
@@ -752,23 +752,23 @@
           "lexical_top5": [
             {
               "name": "review_document",
-              "score": 15.917
+              "score": 15.912
             },
             {
               "name": "webcite_guide",
-              "score": 9.924
+              "score": 9.922
             },
             {
               "name": "verify_batch",
-              "score": 9.52
+              "score": 9.518
             },
             {
               "name": "extract_document",
-              "score": 9.501
+              "score": 9.498
             },
             {
               "name": "analyze_document",
-              "score": 8.724
+              "score": 8.722
             }
           ]
         },
@@ -785,23 +785,23 @@
           "lexical_top5": [
             {
               "name": "review_document",
-              "score": 10.697
+              "score": 10.693
             },
             {
               "name": "verify_numeric_claim",
-              "score": 8.9
+              "score": 8.898
             },
             {
               "name": "verify_claim",
-              "score": 8.616
+              "score": 8.614
             },
             {
               "name": "verify_batch",
-              "score": 8.184
+              "score": 8.182
             },
             {
               "name": "analyze_document",
-              "score": 7.236
+              "score": 7.234
             }
           ]
         },
@@ -822,7 +822,7 @@
             },
             {
               "name": "review_document",
-              "score": 5.779
+              "score": 5.778
             },
             {
               "name": "get_ask_result",
@@ -834,7 +834,7 @@
             },
             {
               "name": "get_credit_balance",
-              "score": 4.67
+              "score": 4.669
             }
           ]
         },
@@ -851,23 +851,23 @@
           "lexical_top5": [
             {
               "name": "get_document_review",
-              "score": 12.158
+              "score": 12.155
             },
             {
               "name": "get_source_preview",
-              "score": 4.435
+              "score": 4.434
             },
             {
               "name": "list_citations",
-              "score": 4.064
+              "score": 4.063
             },
             {
               "name": "get_review_source_span",
-              "score": 4.018
+              "score": 4.017
             },
             {
               "name": "document_gaps",
-              "score": 3.687
+              "score": 3.686
             }
           ]
         },
@@ -884,23 +884,23 @@
           "lexical_top5": [
             {
               "name": "review_document",
-              "score": 9.413
+              "score": 9.41
             },
             {
               "name": "upload_url",
-              "score": 7.889
+              "score": 7.956
             },
             {
               "name": "analyze_document",
-              "score": 7.614
+              "score": 7.612
             },
             {
               "name": "upload_file",
-              "score": 7.481
+              "score": 7.479
             },
             {
               "name": "verify_claim",
-              "score": 6.825
+              "score": 6.824
             }
           ]
         },
@@ -917,23 +917,23 @@
           "lexical_top5": [
             {
               "name": "review_document",
-              "score": 8.59
+              "score": 8.588
             },
             {
               "name": "extract_document",
-              "score": 7.997
+              "score": 7.994
             },
             {
               "name": "extract_figures",
-              "score": 7.488
+              "score": 7.486
             },
             {
               "name": "verify_batch",
-              "score": 6.385
+              "score": 6.384
             },
             {
               "name": "analyze_document",
-              "score": 5.705
+              "score": 5.704
             }
           ]
         },
@@ -950,23 +950,23 @@
           "lexical_top5": [
             {
               "name": "review_document",
-              "score": 7.755
+              "score": 7.753
             },
             {
               "name": "extract_document",
-              "score": 5.861
+              "score": 5.859
             },
             {
               "name": "analyze_document",
-              "score": 5.687
+              "score": 5.685
             },
             {
               "name": "verify_batch",
-              "score": 5.559
+              "score": 5.557
             },
             {
               "name": "get_document_review_job",
-              "score": 4.564
+              "score": 4.563
             }
           ]
         },
@@ -983,23 +983,23 @@
           "lexical_top5": [
             {
               "name": "extract_figures",
-              "score": 12.167
+              "score": 12.164
             },
             {
               "name": "analyze_conflicts",
-              "score": 10.782
+              "score": 10.779
             },
             {
               "name": "extract_document",
-              "score": 8.424
+              "score": 8.421
             },
             {
               "name": "extract_pages",
-              "score": 7.013
+              "score": 7.011
             },
             {
               "name": "verify_batch",
-              "score": 4.831
+              "score": 4.83
             }
           ]
         },
@@ -1016,23 +1016,23 @@
           "lexical_top5": [
             {
               "name": "analyze_conflicts",
-              "score": 13.732
+              "score": 13.729
             },
             {
               "name": "accuracy_report",
-              "score": 8.267
+              "score": 8.266
             },
             {
               "name": "document_gaps",
-              "score": 7.41
+              "score": 7.409
             },
             {
               "name": "analyze_document",
-              "score": 6.888
+              "score": 6.886
             },
             {
               "name": "verify_numeric_claim",
-              "score": 6.294
+              "score": 6.293
             }
           ]
         },
@@ -1049,23 +1049,23 @@
           "lexical_top5": [
             {
               "name": "document_gaps",
-              "score": 8.95
+              "score": 8.948
             },
             {
               "name": "extract_figures",
-              "score": 6.563
+              "score": 6.562
             },
             {
               "name": "analyze_document",
-              "score": 6.007
+              "score": 6.005
             },
             {
               "name": "analyze_conflicts",
-              "score": 5.768
+              "score": 5.767
             },
             {
               "name": "ask_document",
-              "score": 4.665
+              "score": 4.664
             }
           ]
         },
@@ -1082,23 +1082,23 @@
           "lexical_top5": [
             {
               "name": "verify_numeric_claim",
-              "score": 17.284
+              "score": 17.281
             },
             {
               "name": "analyze_conflicts",
-              "score": 12.059
+              "score": 12.057
             },
             {
               "name": "verify_claim",
-              "score": 11.134
+              "score": 11.131
             },
             {
               "name": "analyze_document",
-              "score": 6.776
+              "score": 6.775
             },
             {
               "name": "verify_claim_stream",
-              "score": 5.923
+              "score": 5.922
             }
           ]
         },
@@ -1115,23 +1115,23 @@
           "lexical_top5": [
             {
               "name": "extract_figures",
-              "score": 9.89
+              "score": 9.888
             },
             {
               "name": "upload_file",
-              "score": 8.482
+              "score": 8.481
             },
             {
               "name": "extract_document",
-              "score": 8.088
+              "score": 8.085
             },
             {
               "name": "verify_numeric_claim",
-              "score": 8.025
+              "score": 8.023
             },
             {
               "name": "analyze_document",
-              "score": 7.334
+              "score": 7.332
             }
           ]
         },
@@ -1148,23 +1148,23 @@
           "lexical_top5": [
             {
               "name": "classify_document",
-              "score": 10.954
+              "score": 10.952
             },
             {
               "name": "ask_document",
-              "score": 8.92
+              "score": 8.919
             },
             {
               "name": "extract_figures",
-              "score": 8.039
+              "score": 8.037
             },
             {
               "name": "analyze_conflicts",
-              "score": 7.583
+              "score": 7.581
             },
             {
               "name": "review_document",
-              "score": 7.39
+              "score": 7.388
             }
           ]
         },
@@ -1181,23 +1181,23 @@
           "lexical_top5": [
             {
               "name": "search_sources",
-              "score": 12.751
+              "score": 12.749
             },
             {
               "name": "verify_claim",
-              "score": 9.748
+              "score": 9.746
             },
             {
               "name": "document_gaps",
-              "score": 6.575
+              "score": 6.573
             },
             {
               "name": "list_citations",
-              "score": 6.08
+              "score": 6.079
             },
             {
               "name": "get_citation",
-              "score": 5.99
+              "score": 5.989
             }
           ]
         },
@@ -1214,23 +1214,23 @@
           "lexical_top5": [
             {
               "name": "webcite_guide",
-              "score": 9.521
+              "score": 9.52
             },
             {
               "name": "get_source_preview",
-              "score": 7.279
+              "score": 7.277
             },
             {
               "name": "verify_claim_stream",
-              "score": 7.107
+              "score": 7.105
             },
             {
               "name": "verify_batch",
-              "score": 6.803
+              "score": 6.801
             },
             {
               "name": "analyze_conflicts",
-              "score": 6.729
+              "score": 6.728
             }
           ]
         },
@@ -1247,23 +1247,23 @@
           "lexical_top5": [
             {
               "name": "search_sources",
-              "score": 9.126
+              "score": 9.124
             },
             {
               "name": "verify_claim",
-              "score": 7.869
+              "score": 7.866
             },
             {
               "name": "verify_claim_stream",
-              "score": 7.822
+              "score": 7.82
             },
             {
               "name": "verify_batch",
-              "score": 5.5
+              "score": 5.499
             },
             {
               "name": "review_document",
-              "score": 5.116
+              "score": 5.115
             }
           ]
         },
@@ -1280,23 +1280,23 @@
           "lexical_top5": [
             {
               "name": "webcite_guide",
-              "score": 14.67
+              "score": 14.669
             },
             {
               "name": "get_credit_balance",
-              "score": 8.438
+              "score": 8.437
             },
             {
               "name": "review_document",
-              "score": 8.385
+              "score": 8.382
             },
             {
               "name": "upload_file",
-              "score": 8.005
+              "score": 8.004
             },
             {
               "name": "upload_url",
-              "score": 7.791
+              "score": 7.857
             }
           ]
         },
@@ -1313,23 +1313,23 @@
           "lexical_top5": [
             {
               "name": "get_credit_balance",
-              "score": 11.539
+              "score": 11.538
             },
             {
               "name": "verify_batch",
-              "score": 4.08
+              "score": 4.079
             },
             {
               "name": "document_gaps",
-              "score": 3.974
+              "score": 3.973
             },
             {
               "name": "get_source_preview",
-              "score": 3.498
+              "score": 3.497
             },
             {
               "name": "accuracy_report",
-              "score": 2.932
+              "score": 2.931
             }
           ]
         },
@@ -1346,19 +1346,19 @@
           "lexical_top5": [
             {
               "name": "search_sources",
-              "score": 6.607
+              "score": 6.605
             },
             {
               "name": "record_review_nonclaim",
-              "score": 4.389
+              "score": 4.388
             },
             {
               "name": "document_gaps",
-              "score": 3.797
+              "score": 3.796
             },
             {
               "name": "ask_document",
-              "score": 3.26
+              "score": 3.259
             },
             {
               "name": "upload_file",
@@ -1377,7 +1377,7 @@
           "lexical_top5": [
             {
               "name": "ask_document",
-              "score": 3.259
+              "score": 3.258
             },
             {
               "name": "classify_document",
@@ -1416,15 +1416,15 @@
             },
             {
               "name": "upload_file",
-              "score": 2.785
+              "score": 2.784
             },
             {
               "name": "search_sources",
-              "score": 2.711
+              "score": 2.71
             },
             {
-              "name": "get_source_preview",
-              "score": 2.63
+              "name": "upload_url",
+              "score": 2.651
             }
           ]
         },
@@ -1439,15 +1439,15 @@
           "lexical_top5": [
             {
               "name": "extract_figures",
-              "score": 2.948
+              "score": 2.947
             },
             {
               "name": "classify_document",
-              "score": 2.458
+              "score": 2.457
             },
             {
               "name": "review_document",
-              "score": 2.251
+              "score": 2.25
             },
             {
               "name": "extract_document",
@@ -1470,7 +1470,7 @@
           "lexical_top5": [
             {
               "name": "classify_document",
-              "score": 2.42
+              "score": 2.419
             },
             {
               "name": "register_source",
@@ -1501,7 +1501,7 @@
           "lexical_top5": [
             {
               "name": "document_gaps",
-              "score": 5.198
+              "score": 5.197
             },
             {
               "name": "verify_numeric_claim",
@@ -1532,7 +1532,7 @@
           "lexical_top5": [
             {
               "name": "ask_document",
-              "score": 3.259
+              "score": 3.258
             },
             {
               "name": "classify_document",
@@ -1567,7 +1567,7 @@
             },
             {
               "name": "webcite_guide",
-              "score": 4.953
+              "score": 4.952
             },
             {
               "name": "get_citation",
@@ -1594,7 +1594,7 @@
           "lexical_top5": [
             {
               "name": "analyze_conflicts",
-              "score": 5.202
+              "score": 5.201
             },
             {
               "name": "verify_numeric_claim",
@@ -1606,7 +1606,7 @@
             },
             {
               "name": "upload_file",
-              "score": 2.77
+              "score": 2.769
             },
             {
               "name": "extract_figures",
@@ -1673,23 +1673,23 @@
           "lexical_top5": [
             {
               "name": "upload_url",
-              "score": 7.249
+              "score": 7.258
             },
             {
               "name": "upload_file",
-              "score": 5.832
+              "score": 5.83
             },
             {
               "name": "extract_document",
-              "score": 5.319
+              "score": 5.317
             },
             {
               "name": "get_source_preview",
-              "score": 3.682
+              "score": 3.68
             },
             {
               "name": "verify_claim",
-              "score": 3.223
+              "score": 3.222
             }
           ]
         },
@@ -1706,23 +1706,23 @@
           "lexical_top5": [
             {
               "name": "extract_document",
-              "score": 10.037
+              "score": 10.033
             },
             {
               "name": "get_source_preview",
-              "score": 9.198
+              "score": 9.195
             },
             {
               "name": "extract_figures",
-              "score": 9.166
+              "score": 9.162
             },
             {
               "name": "verify_batch",
-              "score": 6.135
+              "score": 6.132
             },
             {
               "name": "review_document",
-              "score": 5.974
+              "score": 5.97
             }
           ]
         },
@@ -1739,23 +1739,23 @@
           "lexical_top5": [
             {
               "name": "extract_figures",
-              "score": 9.553
+              "score": 9.549
             },
             {
               "name": "extract_document",
-              "score": 6.298
+              "score": 6.294
             },
             {
               "name": "get_source_preview",
-              "score": 5.784
+              "score": 5.781
             },
             {
               "name": "review_document",
-              "score": 4.428
+              "score": 4.425
             },
             {
               "name": "verify_batch",
-              "score": 3.104
+              "score": 3.103
             }
           ]
         },
@@ -1772,23 +1772,23 @@
           "lexical_top5": [
             {
               "name": "upload_file",
-              "score": 8.973
+              "score": 8.97
             },
             {
               "name": "extract_document",
-              "score": 6.813
+              "score": 6.809
             },
             {
               "name": "upload_url",
-              "score": 6.196
+              "score": 6.188
             },
             {
               "name": "extract_figures",
-              "score": 5.947
+              "score": 5.944
             },
             {
               "name": "get_source_preview",
-              "score": 5.877
+              "score": 5.874
             }
           ]
         },
@@ -1805,23 +1805,23 @@
           "lexical_top5": [
             {
               "name": "extract_document",
-              "score": 8.111
+              "score": 8.107
             },
             {
               "name": "get_source_preview",
-              "score": 7.61
+              "score": 7.608
             },
             {
               "name": "extract_figures",
-              "score": 6.446
+              "score": 6.444
             },
             {
               "name": "get_document_review",
-              "score": 6.239
+              "score": 6.237
             },
             {
               "name": "verify_batch",
-              "score": 6.112
+              "score": 6.109
             }
           ]
         },
@@ -1838,23 +1838,23 @@
           "lexical_top5": [
             {
               "name": "upload_url",
-              "score": 9.513
+              "score": 9.578
             },
             {
               "name": "upload_file",
-              "score": 4.942
+              "score": 4.94
             },
             {
               "name": "extract_document",
-              "score": 4.894
+              "score": 4.891
             },
             {
               "name": "get_source_preview",
-              "score": 3.568
+              "score": 3.566
             },
             {
               "name": "verify_batch",
-              "score": 3.446
+              "score": 3.445
             }
           ]
         },
@@ -1871,23 +1871,23 @@
           "lexical_top5": [
             {
               "name": "extract_figures",
-              "score": 10.71
+              "score": 10.706
             },
             {
               "name": "review_document",
-              "score": 7.913
+              "score": 7.909
             },
             {
               "name": "extract_document",
-              "score": 5.652
+              "score": 5.649
             },
             {
               "name": "verify_batch",
-              "score": 5.073
+              "score": 5.07
             },
             {
               "name": "get_source_preview",
-              "score": 3.487
+              "score": 3.486
             }
           ]
         },
@@ -1904,23 +1904,23 @@
           "lexical_top5": [
             {
               "name": "extract_document",
-              "score": 8.883
+              "score": 8.879
             },
             {
               "name": "extract_figures",
-              "score": 5.364
+              "score": 5.363
             },
             {
               "name": "upload_file",
-              "score": 3.96
+              "score": 3.959
             },
             {
               "name": "review_document",
-              "score": 3.551
+              "score": 3.549
             },
             {
               "name": "webcite_guide",
-              "score": 3.418
+              "score": 3.417
             }
           ]
         },
@@ -1937,23 +1937,23 @@
           "lexical_top5": [
             {
               "name": "verify_claim",
-              "score": 7.127
+              "score": 7.125
             },
             {
               "name": "review_document",
-              "score": 6.682
+              "score": 6.679
             },
             {
               "name": "verify_batch",
-              "score": 6.156
+              "score": 6.154
             },
             {
               "name": "extract_document",
-              "score": 5.505
+              "score": 5.502
             },
             {
               "name": "analyze_conflicts",
-              "score": 4.641
+              "score": 4.639
             }
           ]
         },
@@ -1970,23 +1970,23 @@
           "lexical_top5": [
             {
               "name": "verify_claim",
-              "score": 3.645
+              "score": 3.643
             },
             {
               "name": "review_document",
-              "score": 3.644
+              "score": 3.642
             },
             {
               "name": "extract_document",
-              "score": 3.178
+              "score": 3.176
             },
             {
               "name": "verify_batch",
-              "score": 2.686
+              "score": 2.685
             },
             {
               "name": "webcite_guide",
-              "score": 2.576
+              "score": 2.575
             }
           ]
         },
@@ -2003,23 +2003,23 @@
           "lexical_top5": [
             {
               "name": "verify_claim",
-              "score": 12.657
+              "score": 12.651
             },
             {
               "name": "verify_batch",
-              "score": 7.326
+              "score": 7.323
             },
             {
               "name": "get_source_preview",
-              "score": 5.39
+              "score": 5.388
             },
             {
               "name": "upload_file",
-              "score": 4.594
+              "score": 4.592
             },
             {
               "name": "get_citation",
-              "score": 3.06
+              "score": 3.059
             }
           ]
         },
@@ -2036,15 +2036,15 @@
           "lexical_top5": [
             {
               "name": "verify_batch",
-              "score": 4.827
+              "score": 4.825
             },
             {
               "name": "upload_url",
-              "score": 4.289
+              "score": 4.324
             },
             {
               "name": "verify_claim",
-              "score": 3.955
+              "score": 3.953
             },
             {
               "name": "webcite_guide",
@@ -2052,7 +2052,7 @@
             },
             {
               "name": "review_document",
-              "score": 2.923
+              "score": 2.922
             }
           ]
         },
@@ -2069,23 +2069,23 @@
           "lexical_top5": [
             {
               "name": "verify_claim",
-              "score": 7.241
+              "score": 7.238
             },
             {
               "name": "get_source_preview",
-              "score": 6.712
+              "score": 6.709
             },
             {
               "name": "analyze_conflicts",
-              "score": 6.44
+              "score": 6.437
             },
             {
               "name": "review_document",
-              "score": 5.82
+              "score": 5.817
             },
             {
               "name": "verify_batch",
-              "score": 5.128
+              "score": 5.127
             }
           ]
         },
@@ -2102,23 +2102,23 @@
           "lexical_top5": [
             {
               "name": "verify_claim",
-              "score": 9.358
+              "score": 9.354
             },
             {
               "name": "search_sources",
-              "score": 4.495
+              "score": 4.494
             },
             {
               "name": "extract_document",
-              "score": 3.567
+              "score": 3.565
             },
             {
               "name": "analyze_conflicts",
-              "score": 3.258
+              "score": 3.257
             },
             {
               "name": "review_document",
-              "score": 3.142
+              "score": 3.14
             }
           ]
         },
@@ -2135,23 +2135,23 @@
           "lexical_top5": [
             {
               "name": "get_source_preview",
-              "score": 7.33
+              "score": 7.326
             },
             {
               "name": "verify_batch",
-              "score": 5.713
+              "score": 5.71
             },
             {
               "name": "verify_claim",
-              "score": 4.274
+              "score": 4.273
             },
             {
               "name": "get_citation",
-              "score": 4.262
+              "score": 4.261
             },
             {
               "name": "list_citations",
-              "score": 3.76
+              "score": 3.759
             }
           ]
         },
@@ -2168,23 +2168,23 @@
           "lexical_top5": [
             {
               "name": "verify_batch",
-              "score": 20.099
+              "score": 20.091
             },
             {
               "name": "get_source_preview",
-              "score": 11.803
+              "score": 11.799
             },
             {
               "name": "verify_claim",
-              "score": 7.54
+              "score": 7.536
             },
             {
               "name": "extract_document",
-              "score": 5.974
+              "score": 5.97
             },
             {
               "name": "search_sources",
-              "score": 5.357
+              "score": 5.355
             }
           ]
         },
@@ -2201,23 +2201,23 @@
           "lexical_top5": [
             {
               "name": "verify_batch",
-              "score": 4.094
+              "score": 4.092
             },
             {
               "name": "get_source_preview",
-              "score": 3.924
+              "score": 3.923
             },
             {
               "name": "extract_figures",
-              "score": 3.919
+              "score": 3.918
             },
             {
               "name": "extract_document",
-              "score": 3.516
+              "score": 3.515
             },
             {
               "name": "verify_claim",
-              "score": 3.326
+              "score": 3.325
             }
           ]
         },
@@ -2234,11 +2234,11 @@
           "lexical_top5": [
             {
               "name": "get_source_preview",
-              "score": 11.701
+              "score": 11.697
             },
             {
               "name": "verify_batch",
-              "score": 5.084
+              "score": 5.082
             },
             {
               "name": "get_citation",
@@ -2246,11 +2246,11 @@
             },
             {
               "name": "search_sources",
-              "score": 3.087
+              "score": 3.086
             },
             {
               "name": "review_document",
-              "score": 2.565
+              "score": 2.564
             }
           ]
         },
@@ -2267,23 +2267,23 @@
           "lexical_top5": [
             {
               "name": "verify_batch",
-              "score": 7.048
+              "score": 7.045
             },
             {
               "name": "get_source_preview",
-              "score": 6.774
+              "score": 6.772
             },
             {
               "name": "verify_claim",
-              "score": 6.023
+              "score": 6.02
             },
             {
               "name": "review_document",
-              "score": 5.582
+              "score": 5.578
             },
             {
               "name": "extract_figures",
-              "score": 4.678
+              "score": 4.676
             }
           ]
         },
@@ -2300,19 +2300,19 @@
           "lexical_top5": [
             {
               "name": "get_source_preview",
-              "score": 8.735
+              "score": 8.732
             },
             {
               "name": "verify_batch",
-              "score": 7.795
+              "score": 7.792
             },
             {
               "name": "upload_file",
-              "score": 3.355
+              "score": 3.354
             },
             {
               "name": "extract_document",
-              "score": 3.043
+              "score": 3.042
             },
             {
               "name": "get_citation",
@@ -2337,19 +2337,19 @@
             },
             {
               "name": "get_citation",
-              "score": 3.283
+              "score": 3.282
             },
             {
               "name": "review_document",
-              "score": 2.703
+              "score": 2.702
             },
             {
               "name": "extract_document",
-              "score": 2.574
+              "score": 2.572
             },
             {
               "name": "verify_claim",
-              "score": 1.906
+              "score": 1.905
             }
           ]
         },
@@ -2366,23 +2366,23 @@
           "lexical_top5": [
             {
               "name": "review_document",
-              "score": 12.515
+              "score": 12.508
             },
             {
               "name": "extract_document",
-              "score": 7.54
+              "score": 7.536
             },
             {
               "name": "verify_batch",
-              "score": 7.471
+              "score": 7.468
             },
             {
               "name": "webcite_guide",
-              "score": 7.368
+              "score": 7.366
             },
             {
               "name": "get_source_preview",
-              "score": 6.67
+              "score": 6.668
             }
           ]
         },
@@ -2399,23 +2399,23 @@
           "lexical_top5": [
             {
               "name": "review_document",
-              "score": 8.719
+              "score": 8.714
             },
             {
               "name": "verify_claim",
-              "score": 6.765
+              "score": 6.762
             },
             {
               "name": "verify_batch",
-              "score": 6.384
+              "score": 6.381
             },
             {
               "name": "search_sources",
-              "score": 4.92
+              "score": 4.918
             },
             {
               "name": "extract_document",
-              "score": 4.437
+              "score": 4.435
             }
           ]
         },
@@ -2432,23 +2432,23 @@
           "lexical_top5": [
             {
               "name": "review_document",
-              "score": 4.545
+              "score": 4.544
             },
             {
               "name": "get_document_review_job",
-              "score": 4.367
+              "score": 4.366
             },
             {
               "name": "get_document_review",
-              "score": 3.547
+              "score": 3.546
             },
             {
               "name": "get_credit_balance",
-              "score": 3.497
+              "score": 3.496
             },
             {
               "name": "verify_batch",
-              "score": 2.981
+              "score": 2.979
             }
           ]
         },
@@ -2465,23 +2465,23 @@
           "lexical_top5": [
             {
               "name": "get_document_review",
-              "score": 11.035
+              "score": 11.031
             },
             {
               "name": "get_source_preview",
-              "score": 3.981
+              "score": 3.979
             },
             {
               "name": "list_citations",
-              "score": 3.421
+              "score": 3.42
             },
             {
               "name": "extract_document",
-              "score": 3.009
+              "score": 3.007
             },
             {
               "name": "verify_claim",
-              "score": 2.679
+              "score": 2.678
             }
           ]
         },
@@ -2498,23 +2498,23 @@
           "lexical_top5": [
             {
               "name": "review_document",
-              "score": 7.404
+              "score": 7.4
             },
             {
               "name": "upload_url",
-              "score": 6.743
+              "score": 6.796
             },
             {
               "name": "upload_file",
-              "score": 5.716
+              "score": 5.713
             },
             {
               "name": "verify_claim",
-              "score": 5.371
+              "score": 5.368
             },
             {
               "name": "verify_batch",
-              "score": 4.335
+              "score": 4.334
             }
           ]
         },
@@ -2531,23 +2531,23 @@
           "lexical_top5": [
             {
               "name": "review_document",
-              "score": 7.548
+              "score": 7.544
             },
             {
               "name": "extract_document",
-              "score": 7.335
+              "score": 7.33
             },
             {
               "name": "extract_figures",
-              "score": 7.178
+              "score": 7.175
             },
             {
               "name": "verify_batch",
-              "score": 6.27
+              "score": 6.267
             },
             {
               "name": "get_source_preview",
-              "score": 4.259
+              "score": 4.257
             }
           ]
         },
@@ -2564,23 +2564,23 @@
           "lexical_top5": [
             {
               "name": "review_document",
-              "score": 6.302
+              "score": 6.299
             },
             {
               "name": "extract_document",
-              "score": 5.209
+              "score": 5.206
             },
             {
               "name": "verify_batch",
-              "score": 4.822
+              "score": 4.82
             },
             {
               "name": "get_source_preview",
-              "score": 4.11
+              "score": 4.109
             },
             {
-              "name": "get_document_review_job",
-              "score": 3.415
+              "name": "upload_url",
+              "score": 3.425
             }
           ]
         },
@@ -2597,23 +2597,23 @@
           "lexical_top5": [
             {
               "name": "extract_figures",
-              "score": 11.081
+              "score": 11.076
             },
             {
               "name": "analyze_conflicts",
-              "score": 9.181
+              "score": 9.177
             },
             {
               "name": "extract_document",
-              "score": 8.145
+              "score": 8.14
             },
             {
               "name": "verify_batch",
-              "score": 4.533
+              "score": 4.531
             },
             {
               "name": "search_sources",
-              "score": 2.833
+              "score": 2.832
             }
           ]
         },
@@ -2630,23 +2630,23 @@
           "lexical_top5": [
             {
               "name": "analyze_conflicts",
-              "score": 12.209
+              "score": 12.205
             },
             {
               "name": "verify_claim",
-              "score": 5.23
+              "score": 5.226
             },
             {
               "name": "verify_batch",
-              "score": 4.036
+              "score": 4.034
             },
             {
               "name": "extract_document",
-              "score": 3.813
+              "score": 3.81
             },
             {
               "name": "list_citations",
-              "score": 3.777
+              "score": 3.776
             }
           ]
         },
@@ -2663,23 +2663,23 @@
           "lexical_top5": [
             {
               "name": "analyze_conflicts",
-              "score": 6.408
+              "score": 6.405
             },
             {
               "name": "extract_figures",
-              "score": 6.073
+              "score": 6.071
             },
             {
               "name": "verify_batch",
-              "score": 4.06
+              "score": 4.058
             },
             {
               "name": "extract_document",
-              "score": 3.78
+              "score": 3.777
             },
             {
               "name": "review_document",
-              "score": 3.52
+              "score": 3.518
             }
           ]
         },
@@ -2696,23 +2696,23 @@
           "lexical_top5": [
             {
               "name": "verify_claim",
-              "score": 10.362
+              "score": 10.356
             },
             {
               "name": "analyze_conflicts",
-              "score": 9.402
+              "score": 9.398
             },
             {
               "name": "review_document",
-              "score": 4.565
+              "score": 4.563
             },
             {
               "name": "extract_figures",
-              "score": 4.135
+              "score": 4.134
             },
             {
               "name": "webcite_guide",
-              "score": 4.106
+              "score": 4.105
             }
           ]
         },
@@ -2729,23 +2729,23 @@
           "lexical_top5": [
             {
               "name": "extract_figures",
-              "score": 8.569
+              "score": 8.566
             },
             {
               "name": "upload_file",
-              "score": 7.471
+              "score": 7.468
             },
             {
               "name": "extract_document",
-              "score": 7.239
+              "score": 7.235
             },
             {
               "name": "get_source_preview",
-              "score": 4.834
+              "score": 4.832
             },
             {
               "name": "verify_batch",
-              "score": 4.49
+              "score": 4.488
             }
           ]
         },
@@ -2762,23 +2762,23 @@
           "lexical_top5": [
             {
               "name": "extract_figures",
-              "score": 6.943
+              "score": 6.94
             },
             {
               "name": "review_document",
-              "score": 6.4
+              "score": 6.397
             },
             {
               "name": "analyze_conflicts",
-              "score": 6.228
+              "score": 6.225
             },
             {
               "name": "webcite_guide",
-              "score": 5.222
+              "score": 5.22
             },
             {
               "name": "extract_document",
-              "score": 4.95
+              "score": 4.948
             }
           ]
         },
@@ -2795,19 +2795,19 @@
           "lexical_top5": [
             {
               "name": "search_sources",
-              "score": 10.52
+              "score": 10.517
             },
             {
               "name": "verify_claim",
-              "score": 7.952
+              "score": 7.949
             },
             {
               "name": "verify_batch",
-              "score": 4.865
+              "score": 4.862
             },
             {
               "name": "list_citations",
-              "score": 4.676
+              "score": 4.675
             },
             {
               "name": "get_citation",
@@ -2828,23 +2828,23 @@
           "lexical_top5": [
             {
               "name": "webcite_guide",
-              "score": 6.964
+              "score": 6.962
             },
             {
               "name": "get_source_preview",
-              "score": 5.841
+              "score": 5.839
             },
             {
               "name": "verify_batch",
-              "score": 5.604
+              "score": 5.601
             },
             {
               "name": "analyze_conflicts",
-              "score": 5.513
+              "score": 5.511
             },
             {
               "name": "extract_figures",
-              "score": 4.635
+              "score": 4.633
             }
           ]
         },
@@ -2861,23 +2861,23 @@
           "lexical_top5": [
             {
               "name": "search_sources",
-              "score": 7.851
+              "score": 7.849
             },
             {
               "name": "verify_claim",
-              "score": 6.922
+              "score": 6.918
             },
             {
               "name": "verify_batch",
-              "score": 4.693
+              "score": 4.69
             },
             {
               "name": "review_document",
-              "score": 4.691
+              "score": 4.688
             },
             {
               "name": "get_source_preview",
-              "score": 4.183
+              "score": 4.181
             }
           ]
         },
@@ -2894,23 +2894,23 @@
           "lexical_top5": [
             {
               "name": "webcite_guide",
-              "score": 10.878
+              "score": 10.875
             },
             {
               "name": "review_document",
-              "score": 6.482
+              "score": 6.477
             },
             {
               "name": "upload_file",
-              "score": 6.189
+              "score": 6.187
             },
             {
               "name": "get_credit_balance",
-              "score": 5.925
+              "score": 5.924
             },
             {
               "name": "upload_url",
-              "score": 5.609
+              "score": 5.652
             }
           ]
         },
@@ -2927,23 +2927,23 @@
           "lexical_top5": [
             {
               "name": "get_credit_balance",
-              "score": 8.758
+              "score": 8.755
             },
             {
               "name": "verify_batch",
-              "score": 3.183
+              "score": 3.181
             },
             {
               "name": "get_source_preview",
-              "score": 2.752
+              "score": 2.75
             },
             {
               "name": "extract_document",
-              "score": 1.944
+              "score": 1.942
             },
             {
               "name": "get_document_review",
-              "score": 1.882
+              "score": 1.881
             }
           ]
         },
@@ -2960,19 +2960,19 @@
           "lexical_top5": [
             {
               "name": "search_sources",
-              "score": 5.865
+              "score": 5.863
             },
             {
               "name": "upload_file",
-              "score": 2.901
+              "score": 2.9
             },
             {
               "name": "verify_batch",
-              "score": 2.11
+              "score": 2.109
             },
             {
               "name": "extract_document",
-              "score": 1.42
+              "score": 1.419
             },
             {
               "name": "webcite_guide",
@@ -2994,12 +2994,12 @@
               "score": 0.059
             },
             {
-              "name": "upload_url",
+              "name": "verify_batch",
               "score": 0.059
             },
             {
-              "name": "verify_batch",
-              "score": 0.059
+              "name": "upload_url",
+              "score": 0.058
             },
             {
               "name": "verify_claim",
@@ -3026,11 +3026,11 @@
             },
             {
               "name": "search_sources",
-              "score": 1.411
+              "score": 1.41
             },
             {
               "name": "upload_url",
-              "score": 1.366
+              "score": 1.376
             },
             {
               "name": "get_source_preview",
@@ -3038,7 +3038,7 @@
             },
             {
               "name": "get_credit_balance",
-              "score": 1.304
+              "score": 1.303
             }
           ]
         },
@@ -3053,19 +3053,19 @@
           "lexical_top5": [
             {
               "name": "extract_figures",
-              "score": 2.613
+              "score": 2.611
             },
             {
               "name": "review_document",
-              "score": 2.028
+              "score": 2.027
             },
             {
               "name": "extract_document",
-              "score": 0.822
+              "score": 0.821
             },
             {
               "name": "verify_batch",
-              "score": 0.815
+              "score": 0.814
             },
             {
               "name": "verify_claim",
@@ -3084,7 +3084,7 @@
           "lexical_top5": [
             {
               "name": "verify_claim",
-              "score": 2.105
+              "score": 2.104
             },
             {
               "name": "analyze_conflicts",
@@ -3115,23 +3115,23 @@
           "lexical_top5": [
             {
               "name": "analyze_conflicts",
-              "score": 3.139
+              "score": 3.138
             },
             {
               "name": "get_source_preview",
-              "score": 2.719
+              "score": 2.717
             },
             {
               "name": "verify_batch",
-              "score": 1.225
+              "score": 1.224
             },
             {
               "name": "webcite_guide",
-              "score": 1.114
+              "score": 1.113
             },
             {
               "name": "review_document",
-              "score": 0.931
+              "score": 0.93
             }
           ]
         },
@@ -3149,12 +3149,12 @@
               "score": 0.059
             },
             {
-              "name": "upload_url",
+              "name": "verify_batch",
               "score": 0.059
             },
             {
-              "name": "verify_batch",
-              "score": 0.059
+              "name": "upload_url",
+              "score": 0.058
             },
             {
               "name": "verify_claim",
@@ -3177,7 +3177,7 @@
           "lexical_top5": [
             {
               "name": "webcite_guide",
-              "score": 4.057
+              "score": 4.056
             },
             {
               "name": "list_citations",
@@ -3185,15 +3185,15 @@
             },
             {
               "name": "get_citation",
-              "score": 3.378
+              "score": 3.377
             },
             {
               "name": "verify_batch",
-              "score": 1.331
+              "score": 1.33
             },
             {
               "name": "get_source_preview",
-              "score": 1.17
+              "score": 1.169
             }
           ]
         },
@@ -3208,7 +3208,7 @@
           "lexical_top5": [
             {
               "name": "analyze_conflicts",
-              "score": 4.46
+              "score": 4.459
             },
             {
               "name": "upload_file",
@@ -3216,7 +3216,7 @@
             },
             {
               "name": "upload_url",
-              "score": 1.79
+              "score": 1.796
             },
             {
               "name": "extract_figures",

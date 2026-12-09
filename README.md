@@ -481,8 +481,8 @@ The table below describes common tools across profiles. It is not the remote ser
 | `search_sources` | Quick citation search without analysis | 2 |
 | `list_citations` | List your past verifications | 1 |
 | `get_citation` | Get details of a specific verification | 1 |
-| `upload_file` | Upload a document for use as verification context | 1 |
-| `upload_url` | Store original file bytes from a public HTTPS URL, with public-address, redirect and size guards | 1 on successful storage |
+| `upload_file` | Upload a document for use as verification context | 0 |
+| `upload_url` | Store original file bytes from a public HTTPS URL, with public-address, redirect and size guards | 0 |
 | `get_source_preview` | Resolve a citation to its source, with a bindBack check | 1 |
 | `verify_batch` | Check up to 200 quotes against their sources in one call | 1 per item |
 | `verify_feedback` | Accept, reject or flag a batch result | 1 |
