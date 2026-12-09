@@ -5,7 +5,7 @@
     "public": {
       "summary": {
         "profile": "public",
-        "server_version": "1.9.71",
+        "server_version": "1.9.72",
         "tools": 34,
         "positive_cases": 40,
         "negative_cases": 8,
@@ -1619,7 +1619,7 @@
     "core": {
       "summary": {
         "profile": "core",
-        "server_version": "1.9.71",
+        "server_version": "1.9.72",
         "tools": 16,
         "positive_cases": 40,
         "negative_cases": 8,
