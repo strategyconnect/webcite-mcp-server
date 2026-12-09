@@ -1,6 +1,6 @@
 {
   "name": "webcite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Webcite for AI agents: parse PDFs, scans and office files to Markdown, verify claims against sources with citations and verdicts, check quotes, fact-check whole documents and cross-check figures, through the hosted Webcite MCP server.",
   "author": {
     "name": "Webcite",
@@ -8,6 +8,7 @@
     "url": "https://webcite.co"
   },
   "homepage": "https://webcite.co/api-docs/mcp",
+  "privacyPolicyUrl": "https://webcite.co/privacy-policy",
   "license": "MIT",
   "keywords": [
     "webcite",

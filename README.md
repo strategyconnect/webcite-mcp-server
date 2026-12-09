@@ -84,6 +84,14 @@ claude plugin marketplace add strategyconnect/webcite-mcp-server
 claude plugin install webcite@webcite
 ```
 
+Both lines were run on 9 December 2026 with Claude Code 2.1.339. The second prints `Successfully installed plugin: webcite@webcite (scope: user)`. One line does the same on a machine that has not added the marketplace:
+
+```bash
+claude plugin install webcite --marketplace strategyconnect/webcite-mcp-server
+```
+
+`claude plugin list` then shows `webcite@webcite` as enabled, and `claude mcp list` shows the server as `plugin:webcite:webcite` with `Needs authentication` until you sign in with your Webcite account. Without a GitHub SSH key, set `CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1` before these commands so the clone uses HTTPS.
+
 **Claude (web and desktop)** ([help](https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp)): Customize, Connectors, **+ Add**, **Add custom connector**. Paste `https://api.webcite.co/mcp` and sign in when Claude asks. On Team and Enterprise plans an Owner adds it under Organization settings, Connectors, **Add**, **Custom**, **Web**. No Node, key or config file is needed. [webcite.co/connect](https://webcite.co/connect) walks through the same steps.
 
 **ChatGPT** ([docs](https://developers.openai.com/apps-sdk/deploy/connect-chatgpt)): open [ChatGPT Plugins](https://chatgpt.com/plugins), select the plus button, then **Add custom MCP server**. Enter `https://api.webcite.co/mcp` as the URL (Webcite signs in with OAuth), configure authentication, select **I understand and want to continue**, then **Create as a plugin**, and sign in with your Webcite account. Account and workspace policies decide whether custom MCP servers are available.
