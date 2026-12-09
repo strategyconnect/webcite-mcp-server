@@ -351,7 +351,7 @@
     {
       "name": "upload_file",
       "title": "Upload a file",
-      "description": "Upload a PDF, scan, image, spreadsheet or office file to Webcite and get an asset_id for extraction or review.\n\nUse this when you need to:\n- Verify claims against a specific document\n- Provide additional context for fact-checking\n- Upload research papers or reports for analysis\n\nReturns a file ID you can pass as asset_id to get_source_preview, extract_document, extract_figures, classify_document and analyze_document.\n\nRelated: upload_url fetches a file from a public HTTPS link instead of a local path; extract_document, extract_figures and classify_document can also read a file directly from asset_url without an upload.\n\nCredits: 1",
+      "description": "Upload a PDF, scan, image, spreadsheet or office file to Webcite and get an asset_id for extraction or review.\n\nUse this when you need to:\n- Verify claims against a specific document\n- Provide additional context for fact-checking\n- Upload research papers or reports for analysis\n\nReturns a file ID you can pass as asset_id to get_source_preview, extract_document, extract_figures, classify_document and analyze_document.\n\nRelated: upload_url fetches a file from a public HTTPS link instead of a local path; extract_document, extract_figures and classify_document can also read a file directly from asset_url without an upload.\n\nCredits: 0",
       "annotations": {
         "title": "Upload a file",
         "readOnlyHint": false,
@@ -605,7 +605,7 @@
     {
       "name": "upload_url",
       "title": "Upload a file from a URL",
-      "description": "Upload a file from a public HTTPS URL to Webcite and get an asset_id for extraction or review. Stores the original file bytes, including through hosted MCP. No caller credentials or headers are forwarded. Private addresses, unsafe redirects, unsupported formats, empty files and files over 100 MB are refused. This does not access a local file or a private chat attachment. Save asset_id, asset_url and source_version_id; use the owned asset_id for review and extraction. An uncertain failure does not prove that no upload charge occurred; preserve the receipt rather than automatically repeating it.\n\nRelated: upload_file takes a local file instead of a link.\n\nCredits: 1 for a stored upload.",
+      "description": "Upload a file from a public HTTPS URL to Webcite and get an asset_id for extraction or review. Stores the original file bytes, including through hosted MCP. No caller credentials or headers are forwarded. Private addresses, unsafe redirects, unsupported formats, empty files and files over 100 MB are refused. This does not access a local file or a private chat attachment. Save asset_id, asset_url and source_version_id; use the owned asset_id for review and extraction. An uncertain failure does not prove that no upload charge occurred; preserve the receipt rather than automatically repeating it.\n\nRelated: upload_file takes a local file instead of a link.\n\nCredits: 0",
       "annotations": {
         "title": "Upload a file from a URL",
         "readOnlyHint": false,
