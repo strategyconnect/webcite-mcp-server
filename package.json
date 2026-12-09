@@ -1,6 +1,6 @@
 {
   "name": "webcite-mcp-server",
-  "version": "1.9.71",
+  "version": "1.9.72",
   "mcpName": "co.webcite/webcite",
   "description": "Webcite reads documents into Markdown with page and cell positions, checks every claim against sources, and cites the exact evidence, with each citation bound to the quoted passage and figures and numbers checked. MCP server.",
   "main": "dist/index.js",

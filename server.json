@@ -3,7 +3,7 @@
   "name": "co.webcite/webcite",
   "title": "Webcite",
   "description": "Read documents to Markdown with page and cell positions, check claims and numbers, cite the source.",
-  "version": "1.9.71",
+  "version": "1.9.72",
   "websiteUrl": "https://webcite.co/api-docs/mcp",
   "repository": {
     "url": "https://github.com/strategyconnect/webcite-mcp-server",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "webcite-mcp-server",
-      "version": "1.9.71",
+      "version": "1.9.72",
       "transport": {
         "type": "stdio"
       },

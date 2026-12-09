@@ -264,6 +264,13 @@ Upload original image, PDF or PowerPoint bytes and wait for parsing before revie
 
 Preserve saved review, citation, job and operation IDs on a timeout or uncertain outcome. Read retained progress before retrying and reuse an explicit idempotency key only with the same request. Package publication does not deploy the hosted API, frontend or MCP binary. Check their actual serving identities before asserting that reported cases are fixed in production.
 
+## 1.9.72 release notes (2026-12-09)
+
+Tool names, input schemas, output schemas, order and count are unchanged.
+
+- `upload_file` and `upload_url` say `Credits: 0` in their descriptions, as the API charges: an upload costs 0 credits. `webcite_guide`, the cost table in this README and `docs/parity-table.md` say the same.
+- The Claude Code plugin in `agent-pack/plugins/webcite` has a privacy policy URL and an icon (plugin version 1.0.1), and this README gives the tested install lines.
+
 ## 1.9.71 release notes (2026-12-08)
 
 Tool names, input schemas, order and count are unchanged. The output of `verify_claim` and `verify_claim_stream` changes as follows.
