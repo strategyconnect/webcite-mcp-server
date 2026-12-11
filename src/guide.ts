@@ -150,7 +150,7 @@ export function renderWebciteGuide(input: {
       header,
       [
         '## Workflow: quick_verify',
-        '1. Call `verify_claim` with:',
+        '1. Call `verify_claim` (Fact-check a claim against sources) with:',
         '```json',
         JSON.stringify(
           {
