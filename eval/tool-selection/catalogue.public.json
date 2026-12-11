@@ -27,11 +27,12 @@
               "document_review",
               "source_trace",
               "numeric",
+              "market_intelligence",
               "billing",
               "folders",
               "choose"
             ],
-            "description": "Which workflow to explain. Default choose lists options; billing is the account and billing reference; folders is the folder hierarchy HTTP API."
+            "description": "Which workflow to explain. Default choose lists options; billing is the account and billing reference; folders is the folder hierarchy HTTP API; market_intelligence is the company and market research HTTP API."
           },
           "question": {
             "type": "string",
