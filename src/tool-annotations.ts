@@ -19,7 +19,7 @@ type Kind = 'read' | 'write' | 'destructive';
 const T: Record<string, [title: string, kind: Kind, web?: 'web']> = {
   webcite_guide: ['Choose a Webcite workflow', 'read'],
   get_credit_balance: ['Get credit balance', 'read'],
-  verify_claim: ['Verify a claim against sources', 'write', 'web'],
+  verify_claim: ['Fact-check a claim against sources', 'write', 'web'],
   verify_claim_stream: ['Verify a claim with streamed progress', 'write', 'web'],
   search_sources: ['Search for sources', 'write', 'web'],
   list_citations: ['List saved citations', 'read'],
