@@ -8,6 +8,7 @@ export type GuideWorkflow =
   | 'document_review'
   | 'source_trace'
   | 'numeric'
+  | 'market_intelligence'
   | 'billing'
   | 'folders'
   | 'choose';
@@ -19,6 +20,7 @@ export function resolveGuideWorkflow(raw: unknown): GuideWorkflow {
     raw === 'document_review' ||
     raw === 'source_trace' ||
     raw === 'numeric' ||
+    raw === 'market_intelligence' ||
     raw === 'billing' ||
     raw === 'folders' ||
     raw === 'choose'
@@ -323,6 +325,35 @@ export function renderWebciteGuide(input: {
     );
   }
 
+  if (workflow === 'market_intelligence') {
+    return withReference(
+      header,
+      [
+        '## Workflow: market_intelligence',
+        '1. Market intelligence is an HTTP API under `/api/v1`, not MCP tools of this server. Authenticate with `x-api-key`. Read what Webcite memory already holds first: `GET /api/v1/entities?domain=` (or `?name=`) resolves an entity at once and without research, and `GET /api/v1/entities/{id}` returns its stored facts with source URL and passage. Both cost 0.',
+        '2. Price a run before it starts with `POST /api/v1/research/estimate` and `kind` lookup, task or enrichment. It returns the expected credits, a range and the hard cap, runs no research and costs 0.',
+        '3. Company facts: `POST /api/v1/companies/lookup {companies, fields?}` researches up to 10 companies, each a domain or a name. Each fact carries `source_url`, `passage`, `as_of` and `check`: `verified` when a verifier judged the passage, `passage_matched` when the passage was found on the page.',
+        '4. Any other question: `POST /api/v1/research/tasks {question, json_schema?}`. With `json_schema` (an object root) the answer has that shape and holds only values a cited passage supports, and `citations[].path` points at each value. Without a schema the answer is markdown with [n] markers into `citations`.',
+        '5. A lookup waits up to `wait_ms` (default 60000) and past it returns `partial` while the task keeps running; a research task returns at once by default. Read the task with `GET /api/v1/research/tasks/{id}` until `status` is `completed` or `partial`, or follow it with the event stream `GET /api/v1/research/tasks/{id}/events`.',
+        '6. For many companies, `POST /api/v1/enrichments` runs up to 1,000 as one priced and capped job. To watch for changes, create a monitor with `POST /api/v1/monitors` and register a webhook for `fact.changed` and `event.new`.',
+        'Credits: a lookup or research task is charged its measured research cost at 25 credits per US dollar, never more than `max_credits` (or `max_cost`): by default 25 per company for a lookup and 50 for a research task, and at most 2,000. At the cap the research stops and the result so far is returned with status `partial`. Task reads, the event stream, entity reads and estimates cost 0.',
+        'Do **not** invent URLs: quote `source_url` and `passage` as returned.',
+      ],
+      [
+        'Async delivery options. A lookup or research task body also accepts `idempotency_key` (up to 255 characters), `metadata` (up to 16 string pairs, keys up to 64 and values up to 512 characters) and `max_cost` (another name for `max_credits`; sending both with different values is a 400). The same key with the same body returns the task the first request started instead of starting another. The same key with a different body, or while its first request is still starting, answers 409. A key is kept 24 hours. The body hash covers everything sent except the key, metadata included, so a retry must repeat the request exactly. `metadata` comes back in the task\'s `task.completed` webhook event.',
+        'Task reads. `GET /api/v1/research/tasks?limit=&cursor=` lists this account\'s lookups, searches and research tasks, newest first (`limit` 1 to 100, default 20; pass `next_cursor` as `cursor`). `GET /api/v1/research/tasks/{id}` returns `running` with what has been found so far, `completed`, or `partial` when the run ended at its credit cap or was interrupted. For a `company_lookup`, the read also returns `entities`: each company memory holds, by `company_index` into `companies`, with its `entity_id` for `GET /api/v1/entities/{id}`.',
+        'Event stream. `GET /api/v1/research/tasks/{id}/events` streams server-sent events of one task of this account: `task` first, then one `result` event per gated result as it lands (a company fact, a found company, a person\'s or investor\'s fact, or a research citation with its value), each with its source URL, passage and check, then `completed` with the whole task, and the stream closes. `ping` keeps an idle stream open.',
+        'Estimates. `POST /api/v1/research/estimate` takes `kind: "lookup"` with `companies` (up to 10), `kind: "enrichment"` with `rows` (up to 1,000), each with optional `fields`, `mode` and `max_credits`, or `kind: "task"` with `question`, `json_schema`, `max_rows`, `mode` and `max_credits`. It returns `credits`, `range {low, high}`, `cap` and `basis`. Fields memory holds fresh cost nothing to research, and the range never passes the run\'s hard cap.',
+        'Entities. `GET /api/v1/entities?domain=&name=&include=` (domain or name required) finds the entities Webcite memory holds, the domain match first. With `include` (comma-separated blocks: facts, timeline, conflicts, graph, coverage, delta, provenance) the first entity\'s envelope comes too. `GET /api/v1/entities/{id}?include=&since=` returns those blocks for one entity (default facts); `since` (ISO 8601) starts the delta block. A lookup body may also send `include` as an array to get `envelopes` beside its companies.',
+        'Enrichments. `POST /api/v1/enrichments {rows, fields?, mode?, max_credits?}` takes 1 to 1,000 rows, each a `domain` or a `name` with optional `context`. The batch is priced first and capped at `max_credits` (or `max_cost`), else the top of the estimate\'s range. Companies whose fields memory already holds fresh are answered at once from stored facts, free; the rest run as company lookups of 10. `GET /api/v1/enrichments/{id}?offset=&limit=` returns the status, counts by row status, estimate, cap, credits charged and a page of rows with their facts. `GET /api/v1/enrichments/{id}/export.csv` returns one line per row with each field\'s latest value, as-of date, source URL and a short quote of the passage; text a spreadsheet would read as a formula is prefixed with an apostrophe.',
+        'Monitors. `POST /api/v1/monitors {name, target, schedule, materiality?, delivery?, metadata?, max_credits_per_run?}` watches an entity (`{type: "entity", entity_id, fields?}`), a list of companies (`{type: "list", list_id, fields?}`, the first 200 entries) or a research question (`{type: "question", question, json_schema?, max_rows?, mode?}`) hourly, daily or weekly. An account holds at most 100 monitors. Each run re-reads memory, researches only the watched fields without a fresh stored fact, and compares with the last run; a question monitor\'s first run records its answer as the baseline. `materiality` sets `fields`, `causes` (first_value, value_changed, new_source; default the first two), `min_change_pct` and `events` (false leaves out new timeline events). `delivery` sets `webhooks` (default true), `email` (a digest to the account address) and `slack_webhook_url` (a Slack incoming-webhook URL). A run that finds nothing sends nothing. `GET`, `PATCH` and `DELETE /api/v1/monitors/{id}` read, change (name, schedule, materiality, delivery, cap, metadata, or status active or paused) and delete a monitor; `POST /api/v1/monitors/{id}/run {wait_ms?}` runs it now. Creating costs 0; each run reads memory free and its research is metered, never more than `max_credits_per_run` (or `max_cost_per_run`, default 25).',
+        'Webhooks. `POST /api/v1/webhooks {name, url, events, list_ids?, saved_search_ids?}` registers a public https endpoint, at most 20 per account, for `list_entry.created`, `list_entry.deleted`, `saved_search.net_new`, `task.completed`, `fact.changed` and `event.new`. The response carries the signing secret once. Each delivery is a POST of `{id, type, occurred_at, data}` with `X-Webcite-Timestamp` (Unix seconds) and `X-Webcite-Signature: v1=<hex HMAC-SHA256 of "<timestamp>.<raw body>" under the signing secret>`. A delivery without a 2xx answer within 5 seconds is retried with exponential backoff, 6 attempts in all, and 20 failed attempts in a row disable the endpoint. `GET`, `PATCH` and `DELETE /api/v1/webhooks/{id}`, `POST /api/v1/webhooks/{id}/rotate-secret`, `POST /api/v1/webhooks/{id}/test` and `GET /api/v1/webhooks/{id}/deliveries` manage an endpoint.',
+        'Event data. `task.completed`: task_id, kind, status (completed or partial), created_at, completed_at, usage.credits, metadata and, when one was sent, idempotency_key. `fact.changed`: entity {id, domain} (null for a question monitor, which sends question), change {field (or answer path), value, prior_value, passage, source_url, as_of}, metadata, monitor_id, monitor_name, cause (first_value, value_changed or new_source), first_seen, and prior {value, passage, source_url} when there was one. `event.new`: entity {id, domain}, event (a timeline event with its kind, date, status, summary and source_urls), metadata, monitor_id and monitor_name.',
+        'Discovery, lists and saved searches. `POST /api/v1/companies/search`, `POST /api/v1/companies/similar`, `POST /api/v1/people/lookup` and `POST /api/v1/investors/lookup` run as tasks read the same way; `GET /api/v1/companies/series?domain=&field=` returns the stored dated observations of headcount, total_funding, valuation, revenue or users. `POST /api/v1/lists` and `POST /api/v1/lists/{id}/entries` hold companies, people or investors with your own fields (`GET /api/v1/lists/{id}/entries`, `GET /api/v1/lists/{id}/export.csv`). `POST /api/v1/saved-searches` stores a company search, `POST /api/v1/saved-searches/{id}/run` runs it, and `GET /api/v1/saved-searches/{id}/net-new?since=` returns the companies it first saw after `since`, each with the evidence of the run that found it.',
+      ],
+    );
+  }
+
   if (workflow === 'folders') {
     return withReference(
       header,
@@ -389,10 +420,11 @@ export function renderWebciteGuide(input: {
       '- `document_review` — check every material claim in an uploaded document',
       '- `source_trace` — find and check the original publication behind a screenshot or slide',
       '- `numeric` — figures and conflict analysis',
+      '- `market_intelligence`: HTTP API for cited company facts, research answers in your own JSON shape, batch enrichment, monitors and webhooks',
       '- `billing` — credits, plan renewal, overage, rate limits, accounting and agent checkpoints (reference)',
       '- `folders`: HTTP API for apps, folder hierarchies, folder sources, citations, memory and grounded generation',
       '',
-      'Re-call `webcite_guide` with `{ "workflow": "quick_verify" }` (or document_quote / document_review / source_trace / numeric / billing / folders).',
+      'Re-call `webcite_guide` with `{ "workflow": "quick_verify" }` (or document_quote / document_review / source_trace / numeric / market_intelligence / billing / folders).',
     ].join('\n')
   );
 }
@@ -405,8 +437,8 @@ export const WEBCITE_GUIDE_TOOL = {
     properties: {
       workflow: {
         type: 'string',
-        enum: ['quick_verify', 'document_quote', 'document_review', 'source_trace', 'numeric', 'billing', 'folders', 'choose'],
-        description: 'Which workflow to explain. Default choose lists options; billing is the account and billing reference; folders is the folder hierarchy HTTP API.',
+        enum: ['quick_verify', 'document_quote', 'document_review', 'source_trace', 'numeric', 'market_intelligence', 'billing', 'folders', 'choose'],
+        description: 'Which workflow to explain. Default choose lists options; billing is the account and billing reference; folders is the folder hierarchy HTTP API; market_intelligence is the company and market research HTTP API.',
       },
       question: {
         type: 'string',
