@@ -58,10 +58,10 @@
     },
     {
       "name": "verify_claim",
-      "title": "Verify a claim against sources",
+      "title": "Fact-check a claim against sources",
       "description": "Fact-check one claim against web sources: returns citations, a stance for each source (supports/contradicts/neutral) and a verdict.\n\nUse this when you need to:\n- Fact-check one specific claim (whole-document review is a separate tool, review_document)\n- Find sources that support or contradict a statement\n- Check whether a statement is true, with a confidence score\n\nRelated: verify_claim_stream adds the intermediate stream events; verify_batch matches quotes to sources you supply, with no verdict; verify_numeric_claim covers arithmetic on retained figures; search_sources skips stance and verdict.\n\nCredits: 2-4 depending on options (search: 2, +stance: 1, +verdict: 1)",
       "annotations": {
-        "title": "Verify a claim against sources",
+        "title": "Fact-check a claim against sources",
         "readOnlyHint": false,
         "destructiveHint": false,
         "openWorldHint": true
