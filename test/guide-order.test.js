@@ -104,3 +104,10 @@ test('source_trace documents the typed citation chat answer', () => {
   assert.match(guide, /one id per entry and never a range/);
   assert.match(guide, /`answer_status` valid, `search_result_with_citations_mapping` is rendered from `answer`/);
 });
+
+test('document_quote names prepare_ocr_rescue before the preview, for an OCR page', () => {
+  const text = renderWebciteGuide({ workflow: 'document_quote' });
+  const rescue = text.indexOf('`prepare_ocr_rescue`');
+  assert.ok(rescue > 0);
+  assert.ok(rescue < text.indexOf('`get_source_preview` with the quote'));
+});
