@@ -42,6 +42,9 @@ With OAuth, run `/mcp` to sign in, then ask the agent to call `webcite_guide`, w
 - Docs: [webcite.co/api-docs/mcp](https://webcite.co/api-docs/mcp)
 - Pricing: the Free plan is $0 with 100 credits, renewing every 30 days while credits remain. Builder is $20 per month with 500 credits per month and $0.04 per additional credit. See [webcite.co/pricing](https://webcite.co/pricing).
 - Benchmark: in its own full run, Webcite scored 91.74 overall on [ParseBench 2](https://webcite.co/benchmarks), the public document parsing benchmark.
+- [Citation-resolves benchmark](https://webcite.co/benchmarks/citation-resolves): four AI models with web search wrote short reports carrying 1,266 citations on 7 December 2026. 1,004 opened as readable text, 4 were dead links, and 441 opened on a page that stated every fact in the sentence it was cited for.
+- [Number-check benchmark](https://webcite.co/benchmarks/number-checks): a published set of 40 PDFs with 45 planted errors. The document check flagged 3 of 45 on 7 December 2026 and 45 of 45 on 8 December, after a fix. Webcite wrote the documents and wrote the checks after seeing them; the PDFs, answer key and scoring script are public.
+- [Citation accuracy benchmark](https://webcite.co/benchmarks/citation-accuracy): 448 labelled citations for testing whether a quote is in its source.
 - Enterprise implementations run in private clouds and on premises; write to support@webcite.co.
 
 ## Who makes Webcite
@@ -248,7 +251,7 @@ curl -s https://api.webcite.co/mcp \
 
 The reply is one server-sent event: a `data:` line that holds the JSON-RPC result, with the answer as text in `result.content` and the full response in `result.structuredContent`. The call uses 4 credits, the price of `verify_claim`.
 
-To check the local server, run `WEBCITE_MCP_PROFILE=core npx -y webcite-mcp-server --smoke`. It prints the profile, the tool count (16 for `core`), the package version and whether `WEBCITE_API_KEY` is set, then exits without calling the API (run on 8 December 2026 with version 1.9.70).
+To check the local server, run `WEBCITE_MCP_PROFILE=core npx -y webcite-mcp-server --smoke`. It prints the profile, the tool count (16 for `core`), the package version and whether `WEBCITE_API_KEY` is set, then exits without calling the API (run on 13 December 2026 with version 1.9.72).
 
 A server added during a session loads on the client's next start.
 
@@ -465,7 +468,7 @@ These changes do not repair or regenerate historical evidence. Backend policy an
 
 A hosted client can narrow its own tool list in the connection URL: `https://api.webcite.co/mcp?profile=core` (also `docs`, `research` or `public`) suits clients that load every tool up front or run many servers, and `?read_only=true` serves only the tools marked read-only (of those, `get_source_preview`, `list_citations`, `get_citation` and `accuracy_report` cost 1 credit per call). These parameters only remove tools from the default list; a connection without them is unchanged.
 
-Set `WEBCITE_MCP_PROFILE=core|docs|research|full` to change a local server's tool discovery. This does not turn on a backend feature or grant access to another user's sources. Production graph retrieval, claim-first generation, research runs and OCR are separately gated. See the [V2.0.0 release notes](https://github.com/strategyconnect/webcite-backend/releases/tag/V2.0.0) for scope and limits.
+Set `WEBCITE_MCP_PROFILE=core|docs|research|full` to change a local server's tool discovery. This does not turn on a backend feature or grant access to another user's sources. Production graph retrieval, claim-first generation, research runs and OCR are separately gated.
 
 On the hosted connector, `upload_file` is a small-file compatibility path accepting `filename` and `file_base64` (up to 20 MB decoded). It does not read a path from the server. Local stdio usage still accepts `file_path`. Public, docs and research profiles also expose `upload_url`: the authenticated server fetches original bytes from a public HTTPS URL with a 100 MB cap, a 30-second budget and checked DNS/redirects. It forwards no caller credentials and returns owned `asset_id`, `asset_url` and `source_version_id`. This does not access a private chat attachment or local file. Preserve the receipt on an uncertain failure before retrying.
 
@@ -497,7 +500,7 @@ The table below describes common tools across profiles. It is not the remote ser
 | `analyze_document` | Extract, recompute and cross-check a spreadsheet or PDF | 3 |
 | `classify_document` | Category + covered types for an uploaded document | 1 |
 | `document_gaps` | "Usually also here" checklist for a category | 1 |
-| `extract_document` | Any format to normalized text + units with provenance | 1 |
+| `extract_document` | Any format to normalized text + units with provenance | Per page, at cost (see [credits](https://webcite.co/api-docs/credits)) |
 | `extract_figures` | Recognized financial metrics as tagged, source-grounded figures | 2 |
 | `accuracy_report` | The engine's measured accuracy against its gold set | 1 |
 
