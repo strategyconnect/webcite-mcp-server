@@ -267,6 +267,15 @@ Upload original image, PDF or PowerPoint bytes and wait for parsing before revie
 
 Preserve saved review, citation, job and operation IDs on a timeout or uncertain outcome. Read retained progress before retrying and reuse an explicit idempotency key only with the same request. Package publication does not deploy the hosted API, frontend or MCP binary. Check their actual serving identities before asserting that reported cases are fixed in production.
 
+## 1.9.73 release notes (2026-12-13)
+
+Tools, schemas, descriptions and the guide are the same as in 1.9.72. This release updates the README that npm shows.
+
+- The `extract_document` cost reads per page, at cost, as the API charges.
+- A link to release notes in a private repository is removed.
+- The smoke-test line records a run on 13 December 2026 with 1.9.72.
+- Links to Webcite's citation-resolves, number-checks and citation-accuracy benchmark results.
+
 ## 1.9.72 release notes (2026-12-09)
 
 Tool names, input schemas, output schemas, order and count are unchanged.
