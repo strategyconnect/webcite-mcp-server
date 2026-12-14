@@ -3,7 +3,7 @@
   "name": "co.webcite/webcite",
   "version": "1.9.73",
   "title": "Webcite",
-  "description": "Parse documents to Markdown with OCR, verify claims and bind citations to their sources.",
+  "description": "Read documents to Markdown with page and cell positions, check claims and numbers, cite the source.",
   "icons": [
     {
       "src": "https://webcite.co/icon.png",
