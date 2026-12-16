@@ -105,6 +105,37 @@ test('source_trace documents the typed citation chat answer', () => {
   assert.match(guide, /`answer_status` valid, `search_result_with_citations_mapping` is rendered from `answer`/);
 });
 
+test('source_trace says a null credibility score means no check ran, and invalid filters are refused', () => {
+  const guide = renderWebciteGuide({ workflow: 'source_trace' });
+  assert.match(guide, /`credibility_score` is null when `credibility_basis` is `unknown`: no check ran, which is not a low score/);
+  assert.match(guide, /keeps a score only when the server analysed it itself, which needs `useCitationAnalyse: true`/);
+  assert.match(guide, /Invalid `filters` fail with 400 `Invalid filters: \.\.\.` before any search runs/);
+});
+
+test('folder guide names each native_mode and the files it reads', () => {
+  const guide = renderWebciteGuide({ workflow: 'folders' });
+  assert.match(guide, /`physical_slides` reads a \.pptx original as physical slides/);
+  assert.match(guide, /`transcript` reads \.txt, \.docx and \.pdf as speaker turns, one `turn:N` unit per turn; \.vtt and \.srt are always read as turns; a legacy \.doc is refused/);
+  assert.match(guide, /`passages` adds one `row:` or `range:` unit per spreadsheet data row or headerless block, paired with its header/);
+  assert.match(guide, /text-layer PDF pages become paragraph, heading, list-item, caption and table-row units with `bbox` and `headingPath`, and OCR pages carry `ocrConfidence`/);
+  assert.match(guide, /A file the mode cannot read fails with 400 and the reason/);
+  assert.match(guide, /The mode applies on the first analyze of a version/);
+  assert.match(guide, /\.docx readings keep each line break and carriage return inside a paragraph as a newline in the unit's content/);
+});
+
+test('folder guide states the units page size and reading order', () => {
+  const guide = renderWebciteGuide({ workflow: 'folders' });
+  assert.match(guide, /`GET \.\.\.\/units` returns 20 units by default and at most 20, or up to 1,000 for an application imported from a product/);
+  assert.match(guide, /400 `UNITS_PAGE_LIMIT_EXCEEDED`/);
+  assert.match(guide, /Each unit carries `reviewOrdinal`, its reading-order number within its representation \(null for a unit with no text\)/);
+});
+
+test('folder guide lists the delegated products and their source limits', () => {
+  const guide = renderWebciteGuide({ workflow: 'folders' });
+  assert.match(guide, /Delegated products are `dd`, `diligence`, `marvin_vault` and `marvin_engops`/);
+  assert.match(guide, /`dd`, `diligence` and `marvin_engops` read up to 200 sources per product read and hold up to 200 bindings per context path; other products get 50 and 100/);
+});
+
 test('document_quote names prepare_ocr_rescue before the preview, for an OCR page', () => {
   const text = renderWebciteGuide({ workflow: 'document_quote' });
   const rescue = text.indexOf('`prepare_ocr_rescue`');
