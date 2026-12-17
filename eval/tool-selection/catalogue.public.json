@@ -147,6 +147,11 @@
               }
             }
           },
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Why this call is made."
+          },
           "thread_id": {
             "type": "string",
             "description": "Thread ID to group related verifications in a session. Pass the same thread_id to continue a conversation."
@@ -246,6 +251,10 @@
                 "description": "Never these domains, their subdomains or redirects into them (1 to 20)."
               }
             }
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200
           },
           "limit": {
             "type": "number",
@@ -892,6 +901,10 @@
                 "description": "Never these domains, their subdomains or redirects into them (1 to 20)."
               }
             }
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200
           },
           "thread_id": {
             "type": "string",

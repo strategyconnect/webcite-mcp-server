@@ -36,3 +36,35 @@ test('verification and source search forward hard source constraints', async (t)
     assert.ok(schema.filters && schema.source_urls);
   }
 });
+
+test('verification and source search forward the optional reason, and the tools validate it', async (t) => {
+  const requests = [];
+  const server = http.createServer(async (req, res) => {
+    let body = '';
+    for await (const chunk of req) body += chunk;
+    requests.push({ path: req.url, body: JSON.parse(body) });
+    res.writeHead(200, { 'Content-Type': req.url.endsWith('/stream') ? 'text/event-stream' : 'application/json' });
+    res.end(req.url.endsWith('/stream') ? 'data: {"type":"done"}\n\n' : '{}');
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const api = new WebCiteApiClient('test-only', `http://127.0.0.1:${server.address().port}`);
+  await api.verifyClaim({ claim: 'c', reason: 'Board paper check' });
+  for await (const _ of api.verifyClaimStream({ claim: 'c', reason: 'Streamed check' })) {}
+  await api.searchSources({ query: 'q', reason: 'Finding the filing' });
+  await api.verifyClaim({ claim: 'c' });
+  assert.deepEqual(requests.map(({ body }) => body.reason), ['Board paper check', 'Streamed check', 'Finding the filing', undefined]);
+  for (const name of ['verify_claim', 'verify_claim_stream', 'search_sources']) {
+    const reason = TOOLS.find((tool) => tool.name === name).inputSchema.properties.reason;
+    assert.equal(reason.type, 'string');
+    assert.equal(reason.maxLength, 200);
+  }
+});
+
+test('the verify and search handlers refuse a reason that is not text of at most 200 characters before any API call', async () => {
+  const { handlers } = require('../dist/handlers.js');
+  const client = new Proxy({}, { get: () => () => { throw new Error('API called'); } });
+  for (const [name, args] of [['verify_claim', { claim: 'c' }], ['verify_claim_stream', { claim: 'c' }], ['search_sources', { query: 'q' }]])
+    for (const reason of ['a'.repeat(201), 7])
+      await assert.rejects(handlers[name]({ ...args, reason }, client), (error) => /reason must be text of at most 200 characters/.test(error.message));
+});

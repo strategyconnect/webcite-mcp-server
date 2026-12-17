@@ -11,6 +11,8 @@ export interface VerifyClaimOptions {
   source_urls?: string[];
   filters?: SourceFilters;
   thread_id?: string;
+  /** Why the call is made, up to 200 characters; stored with the operation record. */
+  reason?: string;
   include_stance?: boolean;
   include_verdict?: boolean;
   decompose_claim?: boolean;
@@ -21,6 +23,8 @@ export interface SearchSourcesOptions {
   query: string;
   limit?: number;
   filters?: SourceFilters;
+  /** Why the call is made, up to 200 characters; stored with the operation record. */
+  reason?: string;
 }
 
 export interface SourceFilters {
