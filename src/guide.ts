@@ -168,6 +168,7 @@ export function renderWebciteGuide(input: {
         'A missing citation stance remains unknown; never interpret it as neutral. On serving releases implementing the absent-stance fix, failed or malformed enrichment preserves an absent stance and marks an unconfirmed verified status unverified. A valid explicit neutral assessment remains neutral.',
         'On serving releases implementing the table-scope guard, a readable PDF table with unresolved metric, period or unit binding stays inconclusive; nearby currency text does not establish a bound numeric comparison.',
         'Credits: typically 2–4 for verify_claim.',
+        'On serving releases implementing the call reason, `verify_claim`, `verify_claim_stream` and `search_sources` accept an optional `reason` of at most 200 characters. It is stored with the operation record so a charge can be matched to its purpose, and it changes neither the result nor the price.',
         'Cancelling a verify_claim_stream MCP request forwards cancellation to its backend HTTP request. A stopped or failed stream requests cancellation of its unfinished response body. Partial events do not confirm a result without a done marker. Cancellation does not establish completion, rollback or a credit refund; inspect saved operation receipts before retrying uncertain paid work.',
       ],
       [RETRIEVAL_ATTEMPTS, PROVIDER_RECORDING, VERIFY_CANCELLATION, VERIFICATION_TIMEOUT, STATED_FX_EVIDENCE],

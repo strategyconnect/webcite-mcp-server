@@ -215,6 +215,7 @@ export class WebCiteApiClient {
       source_urls: options.source_urls,
       filters: options.filters,
       thread_id: options.thread_id,
+      reason: options.reason,
       include_stance: options.include_stance !== false,
       include_verdict: options.include_verdict !== false,
       decompose_claim: options.decompose_claim ?? options.use_claim_decomposition ?? false,
@@ -367,6 +368,7 @@ export class WebCiteApiClient {
         query: options.query,
         limit: options.limit ?? 10,
         filters: options.filters,
+        reason: options.reason,
       }),
     });
   }

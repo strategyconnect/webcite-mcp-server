@@ -1477,6 +1477,15 @@ function extractionMode(args: Args): { mode?: 'standard' | 'lite' } {
   return { mode };
 }
 
+/** The optional note on why a verify or search call is made; omitted when the caller sent none. */
+function callReason(args: Args): { reason?: string } {
+  const reason = args?.reason;
+  if (reason === undefined) return {};
+  if (typeof reason !== 'string' || reason.length > 200)
+    throw new ToolFailure('invalid_argument', 'reason must be text of at most 200 characters', { actionable: 'Shorten reason, or omit it.' });
+  return { reason };
+}
+
 function verifyOptions(args: Args): VerifyClaimOptions {
   const sourceUrls = args?.source_urls;
   if (sourceUrls !== undefined &&
@@ -1488,6 +1497,7 @@ function verifyOptions(args: Args): VerifyClaimOptions {
     source_urls: sourceUrls as string[] | undefined,
     filters: args?.filters as SourceFilters | undefined,
     thread_id: args?.thread_id as string | undefined,
+    ...callReason(args),
     include_stance: args?.include_stance !== false,
     include_verdict: args?.include_verdict !== false,
     use_claim_decomposition: args?.decompose_claim === true,
@@ -2058,7 +2068,7 @@ export const handlers: Record<string, ToolHandler> = {
   search_sources: async (args, client) => {
     const query = requireString(args, 'query');
     const limit = clamp(args?.limit, 10, 1, 20);
-    const result = await wrapApi(client.searchSources({ query, limit, filters: args?.filters as SourceFilters | undefined }));
+    const result = await wrapApi(client.searchSources({ query, limit, filters: args?.filters as SourceFilters | undefined, ...callReason(args) }));
     if (!Array.isArray(result?.citations) && !Array.isArray(result?.claim_groups)) {
       throw new ToolFailure('invalid_api_output', 'Source search returned no citation list', {
         actionable: 'Do not treat this as no sources or repeat a chargeable search. Inspect the API response.',

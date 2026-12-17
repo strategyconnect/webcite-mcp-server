@@ -49,6 +49,10 @@ const sourceFiltersInput = {
   },
 };
 
+/* tools/list is held under a byte budget (test/tool-list-size.test.js), so only verify_claim carries the sentence. */
+const reasonInput = { type: 'string', maxLength: 200 };
+const reasonInputDescribed = { ...reasonInput, description: 'Why this call is made.' };
+
 export const TOOLS: ToolDefinition[] = [
   {
     name: 'verify_claim',
@@ -72,6 +76,7 @@ Credits: 2-4 depending on options (search: 2, +stance: 1, +verdict: 1)`,
         },
         source_urls: { type: 'array', items: { type: 'string', format: 'uri' }, maxItems: 5, description: 'Up to five public HTTPS source URLs, including readable PDFs, to read directly. Pass user-provided official reports here rather than relying on search.' },
         filters: sourceFiltersInput,
+        reason: reasonInputDescribed,
         thread_id: {
           type: 'string',
           description:
@@ -120,6 +125,7 @@ Output format and credits match verify_claim (2-4 credits).`,
         },
         source_urls: { type: 'array', items: { type: 'string', format: 'uri' }, maxItems: 5, description: 'Up to five public HTTPS source URLs, including readable PDFs, to read directly. Pass user-provided official reports here rather than relying on search.' },
         filters: sourceFiltersInput,
+        reason: reasonInput,
         thread_id: {
           type: 'string',
           description:
@@ -166,6 +172,7 @@ Credits: 2 (search only)`,
           description: 'Search query or claim to find sources for. For source tracing, include the exact values, units and years.',
         },
         filters: sourceFiltersInput,
+        reason: reasonInput,
         limit: {
           type: 'number',
           description: 'Maximum number of sources to return (1-20)',
