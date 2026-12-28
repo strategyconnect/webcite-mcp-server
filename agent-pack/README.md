@@ -14,6 +14,7 @@ The pack connects the hosted Webcite MCP server at `https://api.webcite.co/mcp`,
 | `webcite-check-quotes` | Check that quotes appear in the sources they cite |
 | `webcite-review-document` | Fact-check every claim in a document, with a coverage report |
 | `webcite-check-figures` | Extract financial figures and find numbers that conflict |
+| `webcite-research` | Research a question over the REST API into a cited answer or table, with credit caps |
 
 ## Install
 
