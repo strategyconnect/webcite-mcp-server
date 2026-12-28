@@ -1,6 +1,6 @@
 ---
 name: webcite
-description: "Use when a task involves reading documents or checking facts and you need to choose the right Webcite workflow: parsing a PDF, scan or office file to Markdown, verifying a claim, checking quotes, fact-checking a whole document, or checking figures. Routes to the matching Webcite skill."
+description: "Use when a task involves reading documents or checking facts and you need to choose the right Webcite workflow: parsing a PDF, scan or office file to Markdown, verifying a claim, checking quotes, fact-checking a whole document, checking figures, or researching a question. Routes to the matching Webcite skill."
 license: MIT
 compatibility: Needs the Webcite MCP server (https://api.webcite.co/mcp, OAuth sign-in) or a Webcite API key in WEBCITE_API_KEY for the REST API at https://api.webcite.co.
 ---
@@ -17,6 +17,7 @@ Webcite reads documents and checks claims against sources. Pick the skill that m
 | Fact-check every claim in a document | `webcite-review-document` | `review_document` |
 | Extract financial figures or find numbers that conflict | `webcite-check-figures` | `extract_figures`, `analyze_conflicts` |
 | Find sources without a verdict | (this skill) | `search_sources` |
+| Research a question into a cited answer or table | `webcite-research` | none: REST API only |
 
 `webcite_guide` (MCP, no credits) lists each workflow with its inputs, order and cost. When unsure, call it with `workflow: "choose"`.
 
