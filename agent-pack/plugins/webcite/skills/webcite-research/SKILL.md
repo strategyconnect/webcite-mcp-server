@@ -241,6 +241,7 @@ Markdown `[n]` citations carry no `support`.
 
 
 - `check` is `verified` when a verifier judged the passage, and `passage_matched` when the passage was found on the page. You can quote these passages as the source's words.
+- `check` is also `null`, with no `evidence`, on a `recalled` value. It has no source, so report it as unsourced, never as cited.
 - `check` is `null` (`evidence` is `provider_citation`) when the page could not be read or does not state the value, and the row rests on the citation the search model gave. Report it as cited but unchecked, never as a quotation from the page.
 
 Keep `source_url` and `passage` as returned; never invent a source.
