@@ -47,6 +47,16 @@ With OAuth, run `/mcp` to sign in, then ask the agent to call `webcite_guide`, w
 - [Citation accuracy benchmark](https://webcite.co/benchmarks/citation-accuracy): 448 labelled citations for testing whether a quote is in its source.
 - Enterprise implementations run in private clouds and on premises; write to support@webcite.co.
 
+## Read a folder of PDFs and Excel files, with page and cell citations
+
+With the local server, set `WEBCITE_UPLOAD_ROOT` to the folder. The agent lists the files, sends each one to `upload_file` and reads it with `extract_document`. A PDF comes back page by page with its page numbers. An Excel workbook (XLSX, XLS) or CSV comes back sheet by sheet, with the address and displayed value of each cell, so an answer can cite `tableA1!F8`. Reading a spreadsheet costs 0 credits; PDF pages are charged per page.
+
+```bash
+claude mcp add webcite -e WEBCITE_API_KEY=webcite_your_api_key_here -e WEBCITE_UPLOAD_ROOT="$PWD/data-room" -e WEBCITE_MCP_PROFILE=core -- npx -y webcite-mcp-server
+```
+
+Then ask: "Read every PDF and spreadsheet in ./data-room with Webcite. For each answer give the file name and the page, or the sheet and cell. Check each quote with verify_batch before you answer." `upload_file` takes one file at a time and refuses paths outside `WEBCITE_UPLOAD_ROOT`. The recorded run is on [webcite.co/mcp/claude-code](https://webcite.co/mcp/claude-code).
+
 ## Who makes Webcite
 
 Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer.
