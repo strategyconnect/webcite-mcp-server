@@ -234,7 +234,7 @@ Each citation has `path` (the value it cites), `source_url`, `passage`, `check`,
 `support` is the status of the value at `path`, read by code from the citation. Report it with the value.
 
 - `quoted`: the passage states the value, at the precision shown, as this field's. It says where the value was found, not that it is right.
-- `cited`: `source_url` names a page, but the passage does not show the value is this field's. A figure counts only beside the field's name, or as the one field of a table row that could be it. Report it as cited, not as quoted.
+- `cited`: `source_url` names a page, but the passage does not show the value is this field's. A figure counts only beside the field's name, so one in a table row without its header is `cited`. Report it as cited, not as quoted.
 - `recalled`: the value has no source, and `source_url` and `passage` are empty. Report it as unsourced. Every filled value in a list has a citation, so none is left without a status.
 
 Markdown `[n]` citations carry no `support`.
