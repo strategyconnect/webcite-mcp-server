@@ -32,6 +32,10 @@ printf 'x-api-key: %s\n' "$WEBCITE_API_KEY" | curl -s https://api.webcite.co/api
 Write `task.json` once for each task you intend: it holds that task's idempotency key.
 
 ```bash
+(
+set -e
+uuid=$(uuidgen)
+[ -n "$uuid" ]
 cat > task.json <<JSON
 {
   "question": "Which European fintechs raised a Series B in 2026?",
@@ -55,10 +59,19 @@ cat > task.json <<JSON
   },
   "max_rows": 50,
   "max_credits": 100,
-  "idempotency_key": "series-b-$(uuidgen)",
+  "idempotency_key": "series-b-$uuid",
   "metadata": {"job": "series-b-2026"}
 }
 JSON
+printf 'x-api-key: %s\n' "$WEBCITE_API_KEY" | curl -s https://api.webcite.co/api/v1/research/tasks \
+  -H @- -H 'content-type: application/json' \
+  --data-binary @task.json
+)
+```
+
+If `uuidgen` fails, nothing is written or sent. To retry the same task, send the file again without rewriting it:
+
+```bash
 printf 'x-api-key: %s\n' "$WEBCITE_API_KEY" | curl -s https://api.webcite.co/api/v1/research/tasks \
   -H @- -H 'content-type: application/json' \
   --data-binary @task.json
@@ -91,9 +104,9 @@ The response is the task: `task_id`, `status` (`running`, `completed` or `partia
 
 ### Idempotency
 
-Give every intended task its own `idempotency_key` and keep it with the request. If the request fails or times out, send the same `task.json` again, without rewriting it: you get the task the first request started, not a second one.
+Give every intended task its own `idempotency_key` and keep it with the request. If the request fails or times out, send the same `task.json` again: you get the task the first request started, not a second one. Save the returned `task_id`.
 
-A key is kept 24 hours; after that the same request can start a second, paid task. Stop retrying within 24 hours of the first send. If you still do not know whether it started, look for it with `GET /api/v1/research/tasks` before you submit again.
+A key is kept 24 hours; after that the same request can start a second, paid task. Stop automatic retries within 24 hours of the first send. After that, find the task only by a saved `task_id` or a verified `task.completed` webhook whose `data.idempotency_key` is yours. The task list shows neither the key nor the question, so an empty or unclear search does not show that nothing started: leave the decision to submit again to a person.
 
 - The same key with any other change, `metadata` included, is a 409 `IDEMPOTENCY_KEY_REUSED`. Use a new key for a new task.
 - 409 `IDEMPOTENCY_KEY_IN_PROGRESS` means the first request is still starting. Wait a few seconds and send it again.
@@ -123,7 +136,7 @@ Server-sent events:
 - `completed`: the ended task (`completed` or `partial`) with its first page of rows. Then the stream closes.
 - `ping`: keeps an idle stream open.
 
-If the connection drops, connect again. The new stream sends the results held so far again, so deduplicate by event `id`.
+If the connection drops, connect again. The new stream sends the results held so far again: deduplicate `result` events by their `id` within one task. Always handle `completed`; the ids of the other events only count within one stream and repeat.
 
 ### Poll
 
@@ -134,12 +147,16 @@ If the connection drops, connect again. The new stream sends the results held so
 Register an endpoint once, before you submit: an event is queued only for endpoints active when the task ends. The URL must be public `https` on the default port; redirects are not followed. The endpoint receives `task.completed` for every task of the account, so act on your task only when `data.task_id` matches it.
 
 ```bash
-printf 'x-api-key: %s\n' "$WEBCITE_API_KEY" | curl -s https://api.webcite.co/api/v1/webhooks \
+(
+umask 077
+printf 'x-api-key: %s\n' "$WEBCITE_API_KEY" | curl -sS --fail https://api.webcite.co/api/v1/webhooks \
   -H @- -H 'content-type: application/json' \
-  -d '{"name": "research", "url": "https://example.com/webcite", "events": ["task.completed"]}'
+  -d '{"name": "research", "url": "https://example.com/webcite", "events": ["task.completed"]}' \
+  -o "$HOME/.webcite-webhook.json" -w '%{http_code}\n'
+)
 ```
 
-The 201 response holds `secret` (`whsec_...`) this one time: store it where your receiver reads secrets. `POST /api/v1/webhooks/{id}/rotate-secret` returns a new one, and `POST /api/v1/webhooks/{id}/test` sends a `webhook.test` event.
+The 201 response holds `secret` (`whsec_...`) this one time, so the command writes it to a file only you can read and prints just the status. Move it to where your receiver reads secrets; never print it, since agent transcripts keep output. `POST /api/v1/webhooks/{id}/rotate-secret` returns a new one in its response: save that the same way. `POST /api/v1/webhooks/{id}/test` sends a `webhook.test` event.
 
 Each delivery is a JSON `{id, type, occurred_at, data}`. For `task.completed`, `data` has `task_id`, `kind`, `status`, `created_at`, `completed_at`, `usage.credits`, `metadata` and, when you sent one, `idempotency_key`. It has no answer: read the task by `task_id`.
 
@@ -203,8 +220,8 @@ def read_all(task_id: str) -> dict:
                     task["citations"].append({**citation, "path": f"{pointer}/{int(row) + held}{slash}{rest}"})
             rows_at(task["answer"], pointer).extend(rows_at(more["answer"], pointer))
         page = more["page"]
-    # Unstored rows leave next_offset out altogether; only a stored last page says null.
-    task["complete"] = task["status"] != "running" and (page is None or page.get("next_offset", 0) is None)
+    # A stopped task whose rows were not all stored can come with no page at all, so ask result_stored.
+    task["complete"] = task["status"] != "running" and task.get("result_stored") is not False
     return task
 ```
 
