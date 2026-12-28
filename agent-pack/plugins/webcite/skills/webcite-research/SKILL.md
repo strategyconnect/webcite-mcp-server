@@ -69,7 +69,7 @@ printf 'x-api-key: %s\n' "$WEBCITE_API_KEY" | curl -s https://api.webcite.co/api
 )
 ```
 
-If `uuidgen` fails, nothing is written or sent. To retry the same task, send the file again without rewriting it:
+If `uuidgen` fails, nothing is written or sent. To resend the same task, send the file again without rewriting it, within the limits under Idempotency:
 
 ```bash
 printf 'x-api-key: %s\n' "$WEBCITE_API_KEY" | curl -s https://api.webcite.co/api/v1/research/tasks \
@@ -85,7 +85,7 @@ The response is the task: `task_id`, `status` (`running`, `completed` or `partia
 | `max_rows` | Most rows each top-level list returns: 1 to 1,000, default 15. |
 | `max_credits` | Hard credit cap: default 50 (20 with `mode: "coverage"`), at most 2,000. `max_cost` is another name for it. |
 | `mode` | `fast` (same as omitting it), `standard`, `coverage` or `deep`. |
-| `idempotency_key` | Makes a retry safe, up to 255 characters. |
+| `idempotency_key` | A resend returns the task already recorded under it (see Idempotency). Up to 255 characters. |
 | `metadata` | Up to 16 string pairs (keys up to 64, values up to 512 characters), echoed in the `task.completed` webhook. |
 
 ### Schema rules
@@ -104,12 +104,12 @@ The response is the task: `task_id`, `status` (`running`, `completed` or `partia
 
 ### Idempotency
 
-Give every intended task its own `idempotency_key` and keep it with the request. If the request fails or times out, send the same `task.json` again: you get the task the first request started, not a second one. Save the returned `task_id`.
+Give every intended task its own `idempotency_key` and keep it with the request. Save the returned `task_id`. Sending the same `task.json` again returns the first task once the service has recorded it under the key. That is not guaranteed: if the service stopped between starting the task and recording it, a resend more than a minute later starts a second, paid task.
 
-A key is kept 24 hours; after that the same request can start a second, paid task. Stop automatic retries within 24 hours of the first send. After that, find the task only by a saved `task_id` or a verified `task.completed` webhook whose `data.idempotency_key` is yours. The task list shows neither the key nor the question, so an empty or unclear search does not show that nothing started: leave the decision to submit again to a person.
+So after a timeout, a dropped connection or a 5xx, resend only within a minute of the first send. When that minute has passed without a `task_id`, stop automatic retries. Find the task only by a verified `task.completed` webhook whose `data.idempotency_key` is yours. The task list shows neither the key nor the question, and a task that was never recorded sends no key, so finding nothing does not show that nothing started: leave the decision to send again to a person. A key is kept 24 hours; after that the same request can start a second, paid task.
 
 - The same key with any other change, `metadata` included, is a 409 `IDEMPOTENCY_KEY_REUSED`. Use a new key for a new task.
-- 409 `IDEMPOTENCY_KEY_IN_PROGRESS` means the first request is still starting. Wait a few seconds and send it again.
+- 409 `IDEMPOTENCY_KEY_IN_PROGRESS` means the first request has not recorded its task yet. Wait a few seconds and send it again, within that same minute.
 
 ### Credits and caps
 
@@ -148,15 +148,17 @@ Register an endpoint once, before you submit: an event is queued only for endpoi
 
 ```bash
 (
-umask 077
+set -e
+secret_file=$(mktemp "$HOME/.webcite-webhook.XXXXXX")
 printf 'x-api-key: %s\n' "$WEBCITE_API_KEY" | curl -sS --fail https://api.webcite.co/api/v1/webhooks \
   -H @- -H 'content-type: application/json' \
   -d '{"name": "research", "url": "https://example.com/webcite", "events": ["task.completed"]}' \
-  -o "$HOME/.webcite-webhook.json" -w '%{http_code}\n'
+  -o "$secret_file" -w '%{http_code}\n'
+echo "$secret_file"
 )
 ```
 
-The 201 response holds `secret` (`whsec_...`) this one time, so the command writes it to a file only you can read and prints just the status. Move it to where your receiver reads secrets; never print it, since agent transcripts keep output. `POST /api/v1/webhooks/{id}/rotate-secret` returns a new one in its response: save that the same way. `POST /api/v1/webhooks/{id}/test` sends a `webhook.test` event.
+The 201 response holds `secret` (`whsec_...`) this one time, so the command writes it to a new file only you can read and prints just the status and the file's name. Move it to where your receiver reads secrets; never print it, since agent transcripts keep output. `POST /api/v1/webhooks/{id}/rotate-secret` returns a new one in its response: save that the same way, to a new `mktemp` file. `POST /api/v1/webhooks/{id}/test` sends a `webhook.test` event.
 
 Each delivery is a JSON `{id, type, occurred_at, data}`. For `task.completed`, `data` has `task_id`, `kind`, `status`, `created_at`, `completed_at`, `usage.credits`, `metadata` and, when you sent one, `idempotency_key`. It has no answer: read the task by `task_id`.
 
@@ -245,7 +247,7 @@ To find an earlier task, `GET /api/v1/research/tasks?limit=20` lists them newest
 | 404 | No such task or webhook for this account | Check the id and the key |
 | 409 | `IDEMPOTENCY_KEY_REUSED` or `IDEMPOTENCY_KEY_IN_PROGRESS` | See Idempotency |
 | 429 | Rate limit | Wait the `Retry-After` seconds, then retry |
-| 503 | Temporarily unavailable, or `WEBHOOKS_UNAVAILABLE` | Retry later, a submit with its same key and within 24 hours; for webhooks, poll or stream instead |
+| 503 | Temporarily unavailable, or `WEBHOOKS_UNAVAILABLE` | Retry later (a submit as Idempotency says); for webhooks, poll or stream instead |
 
 Error bodies carry `message`; 409 and `WEBHOOKS_UNAVAILABLE` also carry `code`.
 
