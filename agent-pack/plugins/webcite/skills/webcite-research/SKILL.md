@@ -1,13 +1,13 @@
 ---
 name: webcite-research
-description: "Use when a question has to be researched on the web with a source for every value: a list of companies, rounds, filings or events, a table in your own JSON shape, or a cited written answer. Submits a Webcite research task over REST, waits by event stream or signed webhook, caps credits, pages rows and handles errors. Triggers: research this, find all, build a cited list, fill this schema from the web."
+description: "Use when a question has to be researched on the web with cited values: a list of companies, rounds, filings or events, a table in your own JSON shape, or a cited written answer. Submits a Webcite research task over REST, waits by event stream or signed webhook, caps credits, pages rows and handles errors. Triggers: research this, find all, build a cited list, fill this schema from the web."
 license: MIT
 compatibility: Needs a Webcite API key in WEBCITE_API_KEY and HTTPS access to https://api.webcite.co.
 ---
 
 # Research with Webcite
 
-A research task takes a question and returns an answer whose values are cited. Research tasks are REST only: the Webcite MCP server has no research tool.
+A research task takes a question and returns an answer with a citation for each value. Research tasks are REST only: the Webcite MCP server has no research tool.
 
 ## Authentication
 
@@ -92,7 +92,7 @@ The response is the task: `task_id`, `status` (`running`, `completed` or `partia
 
 - The root is an object. Leaves are `string`, `number`, `integer` or `boolean`; a property without `type` is a string, and an array without `items` is a list of strings.
 - `$ref`, `oneOf`, `anyOf`, `allOf`, `not` and `patternProperties` are rejected. At most 60 leaves and 6 levels.
-- Every value carries a citation. Its `check` says whether the passage was checked (see Citations).
+- Values are cited. Each citation's `support` and `check` say how far to rely on it (see Citations).
 
 ### Key columns
 
@@ -229,7 +229,16 @@ def read_all(task_id: str) -> dict:
 
 ### Citations
 
-Each citation has `path` (the value it cites), `source_url`, `passage`, `check`, `source_type`, `as_of` and, on `standard` mode list rows, `evidence`.
+Each citation has `path` (the value it cites), `source_url`, `passage`, `check`, `source_type`, `as_of` and, on `standard` mode list rows, `evidence`. With `json_schema`, it also has `support`.
+
+`support` is the status of the value at `path`, read by code from the citation. Report it with the value.
+
+- `quoted`: the passage states the value, at the precision shown, as this field's. It says where the value was found, not that it is right.
+- `cited`: `source_url` names a page, but the passage does not show the value is this field's. A figure counts only beside the field's name, or as the one field of a table row that could be it. Report it as cited, not as quoted.
+- `recalled`: the value has no source, and `source_url` and `passage` are empty. Report it as unsourced. Every filled value in a list has a citation, so none is left without a status.
+
+Markdown `[n]` citations carry no `support`.
+
 
 - `check` is `verified` when a verifier judged the passage, and `passage_matched` when the passage was found on the page. You can quote these passages as the source's words.
 - `check` is `null` (`evidence` is `provider_citation`) when the page could not be read or does not state the value, and the row rests on the citation the search model gave. Report it as cited but unchecked, never as a quotation from the page.
