@@ -2,7 +2,7 @@
 
 Skills and plugin manifests that connect AI coding agents to [Webcite](https://webcite.co), which parses documents to Markdown and verifies claims against sources with citations bound to the passages they quote.
 
-The pack connects the hosted Webcite MCP server at `https://api.webcite.co/mcp`, which signs in with OAuth. A Webcite account is required; sign up at [webcite.co](https://webcite.co).
+The pack connects the hosted Webcite MCP server at `https://api.webcite.co/mcp`, which signs in with OAuth. A Webcite account is required; sign up at [webcite.co](https://webcite.co). Research tasks are REST only: `webcite-research` needs an API key in `WEBCITE_API_KEY`, created at [webcite.co/api-keys](https://webcite.co/api-keys).
 
 ## Skills
 
