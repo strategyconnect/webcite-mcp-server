@@ -246,7 +246,7 @@ To find an earlier task, `GET /api/v1/research/tasks?limit=20` lists them newest
 | 401 | Missing or wrong key | Check `WEBCITE_API_KEY`; the body names the header and the key page |
 | 404 | No such task or webhook for this account | Check the id and the key |
 | 409 | `IDEMPOTENCY_KEY_REUSED` or `IDEMPOTENCY_KEY_IN_PROGRESS` | See Idempotency |
-| 429 | Rate limit | Wait the `Retry-After` seconds, then retry |
+| 429 | Rate limit | Wait the `Retry-After` seconds, then retry. A submit that follows an unclear earlier send keeps the one-minute limit under Idempotency: if the wait runs past it, stop |
 | 503 | Temporarily unavailable, or `WEBHOOKS_UNAVAILABLE` | Retry later (a submit as Idempotency says); for webhooks, poll or stream instead |
 
 Error bodies carry `message`; 409 and `WEBHOOKS_UNAVAILABLE` also carry `code`.
