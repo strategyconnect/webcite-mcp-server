@@ -138,13 +138,21 @@ Then run `/mcp auth webcite` in Gemini CLI to sign in. In `settings.json` the en
 }
 ```
 
-**VS Code** ([docs](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)):
+**VS Code** ([docs](https://code.visualstudio.com/docs/agents/reference/mcp-configuration)): add to `.mcp.json` at the workspace root, or `~/.copilot/mcp-config.json` for every workspace, and complete the browser sign-in when asked:
 
-```bash
-code --add-mcp '{"name":"webcite","type":"http","url":"https://api.webcite.co/mcp"}'
+```json
+{
+  "mcpServers": {
+    "webcite": {
+      "type": "http",
+      "url": "https://api.webcite.co/mcp",
+      "tools": ["*"]
+    }
+  }
+}
 ```
 
-Or add `"webcite": { "type": "http", "url": "https://api.webcite.co/mcp" }` under `mcpServers` in `.mcp.json` at the workspace root, or under `servers` in `.vscode/mcp.json`. VS Code opens a browser to sign in on first use. An install link that opens the server in VS Code for review: [vscode:mcp/install](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522webcite%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.webcite.co%252Fmcp%2522%257D).
+`code --add-mcp` and `.vscode/mcp.json` use the older `servers` format of VS Code's Local agent, which Microsoft will remove in February 2027. The Codex extension reads `~/.codex/config.toml` instead ([which file each agent reads](https://webcite.co/mcp/codex-and-vs-code#which-file)). An install link that opens the server in VS Code for review: [vscode:mcp/install](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522webcite%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.webcite.co%252Fmcp%2522%257D).
 
 **Devin Desktop (formerly Windsurf)** ([docs](https://docs.devin.ai/desktop/cascade/mcp)): add to `.devin/mcp_config.json` in your project, or `~/.config/devin/mcp_config.json`:
 
@@ -169,7 +177,7 @@ Send the key as `Authorization: Bearer <key>` (an `x-api-key` header also works)
 claude mcp add --transport http webcite https://api.webcite.co/mcp --header "Authorization: Bearer webcite_your_api_key_here"
 ```
 
-In Claude (web and desktop), choose **No sign in** and add a request header named `Authorization` with the value `Bearer webcite_your_api_key_here`. In Cursor, add `"headers": { "Authorization": "Bearer webcite_your_api_key_here" }` to the entry above. In VS Code, keep the key out of the file with an input variable:
+In Claude (web and desktop), choose **No sign in** and add a request header named `Authorization` with the value `Bearer webcite_your_api_key_here`. In Cursor, add `"headers": { "Authorization": "Bearer webcite_your_api_key_here" }` to the entry above. In a Copilot `.mcp.json`, use `"headers": { "Authorization": "Bearer ${WEBCITE_API_KEY}" }` and set the variable on the machine that runs the agent. In an existing `.vscode/mcp.json`, use an input variable:
 
 ```json
 {
@@ -212,7 +220,7 @@ Claude Desktop: add to `claude_desktop_config.json` (macOS: `~/Library/Applicati
 }
 ```
 
-In Cursor, use `"command": "npx", "args": ["-y", "webcite-mcp-server"], "env": { "WEBCITE_API_KEY": "webcite_your_api_key_here" }`; in VS Code, `"type": "stdio"` with the same command and `"env": { "WEBCITE_API_KEY": "${input:webcite-api-key}" }`.
+In Cursor, use `"command": "npx", "args": ["-y", "webcite-mcp-server"], "env": { "WEBCITE_API_KEY": "webcite_your_api_key_here" }`; in a Copilot `.mcp.json`, `"type": "stdio"` with the same command and `"env": { "WEBCITE_API_KEY": "${WEBCITE_API_KEY}" }`.
 
 ### Other clients
 
