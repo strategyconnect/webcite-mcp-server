@@ -81,7 +81,7 @@ The response is the task: `task_id`, `status` (`running`, `completed` or `partia
 
 | Field | Meaning |
 | --- | --- |
-| `json_schema` | Shape of the answer. Without it the answer is `markdown` with `[n]` markers into `citations`. |
+| `json_schema` | Shape of the answer. In `standard` mode a schema with a list returns one selected list as one table. Without it the answer is `markdown` with `[n]` markers into `citations`. |
 | `max_rows` | Most rows each top-level list returns: 1 to 1,000, default 15. |
 | `max_credits` | Hard credit cap: default 50 (20 with `mode: "coverage"`), at most 2,000. `max_cost` is another name for it. |
 | `mode` | `fast` (same as omitting it), `standard`, `coverage` or `deep`. |
@@ -100,7 +100,7 @@ The response is the task: `task_id`, `status` (`running`, `completed` or `partia
 
 - A name that is not a scalar property of the row is skipped. If no name is left, rows are handled as without the key.
 - A row lacking any key value is not merged by key. It is kept as its own row, unless the run confirms it is one row read twice.
-- Without `x-key-columns`, a row whose first property is an unsupported scalar is left out, so put the naming property first.
+- Without `x-key-columns`, a row whose first property is an unsupported scalar is left out, so put the naming property first. In `standard` mode this does not apply: the row stays with `support` `recalled`, and only a check on clearly off-topic rows can remove one.
 
 ### Idempotency
 
